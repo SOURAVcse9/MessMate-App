@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.2.1-0F5E4A?style=for-the-badge" alt="Version v1.2.1" />
+  <img src="https://img.shields.io/badge/version-v1.2.2-0F5E4A?style=for-the-badge" alt="Version v1.2.2" />
   <img src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/language-English%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-1E40AF?style=for-the-badge" alt="English and Bangla" />
 </p>
@@ -39,7 +39,7 @@
   - Tracks every taka in exact poisha to prevent rounding drift, with locked closed months and safe minimum-transfer settlement plans.
 - **Meals & Bazar**
   - Swipeable daily meal entry capped up to today, copy-previous-day shortcut, and member **Meal Requests** that auto-update the ledger when approved by the manager.
-  - Attach bazar receipt photos and extract text right on your phone.
+  - **AI Bazar Scanner** for printed & handwritten Bangla/English receipts (rotate, crop, review editable item rows & totals check before saving).
   - Safe manager-only **Mark Paid** settlement sheet with partial payments, payment method (`Cash`, `bKash`, `Nagad`, `Bank`), before/after balance preview, payment history, and Undo.
 - **Messaging & Notifications**
   - Group chat with delivery/read ticks (`Seen by`), typing indicators, swipe-to-reply, emoji reactions, `@mentions`, photos, and voice messages.
