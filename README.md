@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.2.0-0F5E4A?style=for-the-badge" alt="Version v1.2.0" />
+  <img src="https://img.shields.io/badge/version-v1.2.1-0F5E4A?style=for-the-badge" alt="Version v1.2.1" />
   <img src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/language-English%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-1E40AF?style=for-the-badge" alt="English and Bangla" />
 </p>
@@ -49,7 +49,7 @@
   - **Notices**, **Food Polls**, **Weekly Menu**, **Activity Log** grouped by day, and **Reports & PDF** with full monthly and individual member statements (with proper Bangla shaping in **Noto Sans Bengali**).
 - **Offline & Personalization**
   - Works offline for viewing cached mess data and queues changes cleanly when internet drops.
-  - Full **English** and **Bangla** UI with selectable Bangla fonts (**Noto Sans Bengali**, **Hind Siliguri**, **Anek Bangla**), light & dark themes, and optional app lock.
+  - Full **English** and **Bangla** switch with crisp bundled **Noto Sans Bengali** font, light & dark themes, and optional app lock.
 
 ---
 
