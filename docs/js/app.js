@@ -13,14 +13,12 @@ let bn = false;
 let currentIdx = 0;
 let autoOrbit = !reducedMotion;
 let orbitTimer = 0;
-let previewObjectUrl = '';
 
 const cfCards = $$('.cf-card');
 const tabBtns = $$('[data-go]');
 const chapterBtns = $$('.chapter-pill');
 const dotsWrap = $('#stage-dots');
 
-// Build carousel dots
 cfCards.forEach((_, idx) => {
   const dot = document.createElement('button');
   dot.type = 'button';
@@ -120,7 +118,6 @@ function restartOrbit() {
   if (autoOrbit) startOrbit();
 }
 
-// ---------- Language Toggle ----------
 function setLang(v) {
   bn = v;
   $$('[data-bn]').forEach(el => {
@@ -146,7 +143,6 @@ try {
   if (localStorage.getItem('messmate-lang') === 'bn') setLang(true);
 } catch {}
 
-// ---------- Dialogs ----------
 $$('[data-open]').forEach(btn => {
   btn.addEventListener('click', () => {
     const dlg = $('#' + btn.dataset.open);
@@ -160,7 +156,6 @@ $$('dialog').forEach(dlg => {
   });
 });
 
-// ---------- Copy Email ----------
 let copyTimer;
 $('#copy').addEventListener('click', async e => {
   const btn = e.currentTarget;
@@ -190,7 +185,6 @@ $('#copy').addEventListener('click', async e => {
   }, 2200);
 });
 
-// ---------- Hero 3D Interactive Phone Deck ----------
 const deck = $('#hero-deck');
 const deckCards = $$('.deck-card');
 
@@ -225,7 +219,6 @@ if (deck && !reducedMotion && finePointer) {
   });
 }
 
-// ---------- Coverflow Wiring ----------
 cfCards.forEach((card, idx) => {
   card.addEventListener('click', () => {
     if (idx === currentIdx) openLightbox(idx);
@@ -264,7 +257,6 @@ const coverflow = $('#coverflow');
 coverflow.addEventListener('pointerenter', stopOrbit);
 coverflow.addEventListener('pointerleave', () => { if (autoOrbit) startOrbit(); });
 
-// Touch / pointer swipe on coverflow
 let swipeStartX = null;
 coverflow.addEventListener('pointerdown', e => { swipeStartX = e.clientX; });
 coverflow.addEventListener('pointerup', e => {
@@ -277,7 +269,6 @@ coverflow.addEventListener('pointerup', e => {
   }
 });
 
-// Lightbox Prev/Next + keyboard
 $('#box-prev').addEventListener('click', () => openLightbox(currentIdx - 1));
 $('#box-next').addEventListener('click', () => openLightbox(currentIdx + 1));
 addEventListener('keydown', e => {
@@ -295,65 +286,24 @@ document.addEventListener('visibilitychange', () => {
   else if (autoOrbit) startOrbit();
 });
 
-// ---------- Full-App Video Stage ----------
 const videoShell = $('#video-shell');
-const videoFrame = $('#video-frame');
-const demoVideo = $('#demo-video');
-const videoPlaceholder = $('#video-placeholder');
-const videoToolbar = $('#video-toolbar');
-const videoFileName = $('#video-file-name');
-const fileInput = $('#video-file-input');
+const appVideo = $('#app-video');
 const ratioBtns = $$('[data-ratio]');
 
-function setRatio(ratio) {
-  videoShell.dataset.ratio = ratio;
-  ratioBtns.forEach(b => {
-    const on = b.dataset.ratio === ratio;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
-}
-
 ratioBtns.forEach(btn => {
-  btn.addEventListener('click', () => setRatio(btn.dataset.ratio));
+  btn.addEventListener('click', () => {
+    const ratio = btn.dataset.ratio;
+    videoShell.dataset.ratio = ratio;
+    ratioBtns.forEach(b => {
+      const on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  });
 });
 
-function loadVideoSource(src, webmSrc = '', label = '') {
-  demoVideo.innerHTML = '';
-  const mp4 = document.createElement('source');
-  mp4.src = src;
-  mp4.type = 'video/mp4';
-  demoVideo.appendChild(mp4);
-  if (webmSrc) {
-    const webm = document.createElement('source');
-    webm.src = webmSrc;
-    webm.type = 'video/webm';
-    demoVideo.appendChild(webm);
-  }
-  demoVideo.load();
-  demoVideo.hidden = false;
-  videoPlaceholder.hidden = true;
-  if (label) {
-    videoFileName.textContent = label;
-    videoToolbar.hidden = false;
-  }
-}
-
-demoVideo.addEventListener('loadedmetadata', () => {
-  if (demoVideo.videoWidth && demoVideo.videoHeight) {
-    setRatio(demoVideo.videoHeight > demoVideo.videoWidth ? 'portrait' : 'landscape');
-  }
-});
-
-// If user configures a deployed video URL on #video-shell, auto-load it with zero 404 otherwise
-const configuredSrc = videoShell.dataset.videoSrc?.trim();
-if (configuredSrc) {
-  loadVideoSource(configuredSrc, videoShell.dataset.videoWebm?.trim() || '');
-}
-
-// Highlight active chapter pill automatically while video plays
-demoVideo.addEventListener('timeupdate', () => {
-  const t = demoVideo.currentTime;
+appVideo.addEventListener('timeupdate', () => {
+  const t = appVideo.currentTime;
   let activeBtn = chapterBtns[0];
   for (const btn of chapterBtns) {
     if (t + 0.4 >= Number(btn.dataset.seek)) activeBtn = btn;
@@ -361,61 +311,22 @@ demoVideo.addEventListener('timeupdate', () => {
   chapterBtns.forEach(b => b.classList.toggle('on', b === activeBtn));
 });
 
-function handleLocalFile(file) {
-  if (!file || !file.type.startsWith('video/')) return;
-  if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
-  previewObjectUrl = URL.createObjectURL(file);
-  loadVideoSource(previewObjectUrl, '', `${file.name} (${(file.size / 1048576).toFixed(1)} MB)`);
-  demoVideo.play().catch(() => {});
-}
-
-['pick-video', 'pick-video-btn', 'change-video-btn'].forEach(id => {
-  const el = $('#' + id);
-  if (el) el.addEventListener('click', () => fileInput.click());
-});
-
-fileInput.addEventListener('change', () => {
-  handleLocalFile(fileInput.files?.[0]);
-  fileInput.value = '';
-});
-
-['dragenter', 'dragover'].forEach(ev => {
-  videoFrame.addEventListener(ev, e => {
-    e.preventDefault();
-    videoFrame.classList.add('dragover');
-  });
-});
-
-['dragleave', 'drop'].forEach(ev => {
-  videoFrame.addEventListener(ev, e => {
-    e.preventDefault();
-    videoFrame.classList.remove('dragover');
-  });
-});
-
-videoFrame.addEventListener('drop', e => {
-  handleLocalFile(e.dataTransfer?.files?.[0]);
-});
-
 chapterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     chapterBtns.forEach(b => b.classList.toggle('on', b === btn));
     const seek = Number(btn.dataset.seek);
-    if (!demoVideo.hidden) {
-      const doSeek = () => {
-        demoVideo.currentTime = seek;
-        demoVideo.play().catch(() => {});
-      };
-      if (demoVideo.readyState >= 1) doSeek();
-      else demoVideo.addEventListener('loadedmetadata', doSeek, { once: true });
-    }
+    const doSeek = () => {
+      appVideo.currentTime = seek;
+      appVideo.play().catch(() => {});
+    };
+    if (appVideo.readyState >= 1) doSeek();
+    else appVideo.addEventListener('loadedmetadata', doSeek, { once: true });
     if (btn.dataset.screen !== undefined) {
       setStage(Number(btn.dataset.screen));
     }
   });
 });
 
-// ---------- Scroll Progress & Parallax ----------
 let scrollTick = false;
 function onScroll() {
   if (scrollTick) return;
@@ -436,7 +347,6 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll, { passive: true });
 onScroll();
 
-// ---------- Scroll Reveal ----------
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revIo = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -451,7 +361,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   $$('.reveal').forEach(el => el.classList.add('in'));
 }
 
-// ---------- Active Nav Link ----------
 const navLinks = $$('.nav-links a');
 const navIo = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -461,7 +370,6 @@ const navIo = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -55%' });
 $$('section[id]').forEach(s => navIo.observe(s));
 
-// ---------- Bento Spotlight ----------
 $$('.bento article').forEach(card => {
   card.addEventListener('pointermove', e => {
     const r = card.getBoundingClientRect();

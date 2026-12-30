@@ -1,0 +1,27 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local builds, logs & temporary drafts
+node_modules/
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Large local release binaries / scratch exports
+*.apk
+*.aab
+*.zip
+drafts/
+scratch/

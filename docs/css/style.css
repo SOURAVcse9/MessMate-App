@@ -484,88 +484,25 @@ footer {
   transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1), aspect-ratio 0.45s ease, border-color 0.2s;
 }
 
-.video-shell[data-ratio="portrait"] .video-frame {
-  max-width: 360px;
-  aspect-ratio: 9 / 16;
-  border: 6px solid #173f30;
-  border-radius: 36px;
-}
-
-.video-frame.dragover {
-  border-color: #6EE7B7;
-  box-shadow: 0 0 0 4px #10b98144, 0 28px 70px #000a;
+.video-shell[data-ratio="compact"] .video-frame {
+  max-width: 760px;
 }
 
 .video-frame video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: #030b08;
   display: block;
 }
 
-.video-frame video[hidden],
-.video-placeholder[hidden],
-.video-toolbar[hidden] {
-  display: none;
-}
-
-.video-placeholder {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-}
-
-.video-placeholder > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.video-overlay {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  padding: 28px 22px;
-  max-width: 560px;
-}
-
-.play-orb {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  border: 2px solid #6EE7B7;
-  background: #10b981e8;
-  color: #03140c;
-  display: inline-grid;
-  place-items: center;
-  margin-bottom: 16px;
-  box-shadow: 0 0 0 0 #10b98180, 0 14px 36px #000a;
-  animation: orbPulse 2.6s ease-out infinite;
-}
-
-.play-orb:hover {
-  background: #34D399;
-  transform: scale(1.07);
-}
-
-@keyframes orbPulse {
-  0% { box-shadow: 0 0 0 0 #10b98170, 0 14px 36px #000a; }
-  70% { box-shadow: 0 0 0 20px #10b98100, 0 14px 36px #000a; }
-  100% { box-shadow: 0 0 0 0 #10b98100, 0 14px 36px #000a; }
-}
-
-.video-toolbar {
+.video-meta {
   width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 12px 16px;
 }
 
 .video-chapters {
@@ -1017,17 +954,6 @@ dialog form {
   }
 }
 
-@media (max-width: 600px) {
-  .video-frame:has(.video-placeholder:not([hidden])) {
-    aspect-ratio: auto;
-    min-height: 310px;
-  }
-
-  .video-overlay {
-    padding: 24px 16px;
-  }
-}
-
 @media (max-width: 480px) {
   .hero-deck {
     height: 400px;
@@ -1055,25 +981,6 @@ dialog form {
     bottom: 34px;
     left: 6px;
     font-size: 0.74rem;
-  }
-
-  .play-orb {
-    width: 62px;
-    height: 62px;
-    margin-bottom: 12px;
-  }
-
-  .video-overlay h3 {
-    font-size: 1.15rem;
-    margin-bottom: 6px;
-  }
-
-  .video-overlay p {
-    font-size: 0.88rem;
-  }
-
-  .video-overlay .cta-row {
-    margin: 14px 0 0;
   }
 }
 

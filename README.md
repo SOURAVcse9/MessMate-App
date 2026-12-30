@@ -12,6 +12,9 @@
   <img src="https://img.shields.io/badge/version-v1.3.0-0F5E4A?style=for-the-badge" alt="Version v1.3.0" />
   <img src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/language-English%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-1E40AF?style=for-the-badge" alt="English and Bangla" />
+  <a href="https://souravcse9.github.io/MessMate-App/">
+    <img src="https://img.shields.io/badge/website-live%20page-10B981?style=for-the-badge" alt="MessMate Website" />
+  </a>
 </p>
 
 <p align="center">

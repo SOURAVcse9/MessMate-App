@@ -3,16 +3,23 @@
 
 Version: 1.3.0 (Android 7.0+). Price: free (no ads).
 Website: https://souravcse9.github.io/MessMate-App/
+Walkthrough Video (1080p Full HD, Bangla): https://souravcse9.github.io/MessMate-App/assets/video/messmate-walkthrough.mp4
 Repository: https://github.com/SOURAVcse9/MessMate-App
 Developer: Sourav Debnath, CSE, University of Barishal (sourav.cse9.bu@gmail.com).
 
 ## Features
-- Two ledgers, clear math: Bazar and meals in one ledger; rent, power, gas, Wi-Fi, and maid in another. Meal rate is calculated in integer poisha for zero-drift BDT accuracy.
-- AI bazar receipt scanner: Photograph a printed or handwritten Bangla or English receipt. Gemini AI lists items and prices for you to review and save atomically.
-- Mess chat: Seen ticks, typing indicators, swipe replies, reactions, voice notes, photos, and @mentions.
-- PDF reports and new month: Monthly and member statements in English or Bangla with Noto Sans Bengali shaping. A guided wizard carries dues and advances forward.
-- One manager, full history: Safe handover, locked closed months, Undo-capable settlements, and a log of every edit and deletion.
-- Works with weak internet: Common entries queue offline and sync when you reconnect. Supports light and dark themes.
+- Home Dashboard: Live meal rate, total meals, bazar cost, cash in hand, and spending pace.
+- Daily Meal Entry: Breakfast, lunch, dinner, guest meals, copy previous day, and meal request approvals.
+- Two-Ledger Balance: Separate Meal Fund and Shared Costs with exact poisha math and auto-settlement plans.
+- Bazar & Expenses: Fund vs self-paid tracking, comments, and rotation tab.
+- AI Bazar Receipt Scanner: Printed or handwritten Bangla/English receipts scanned via Google Gemini AI for review and atomic save.
+- Deposits & Shared Costs: Rent, electricity, gas, Wi-Fi, maid, Cash/bKash/Nagad/Bank deposits, and Undo-capable Mark Paid.
+- Mess Group Chat: Voice notes, receipt photos, @mentions, emoji reactions, typing indicators, and Seen by read ticks.
+- Bilingual PDF Reports: Monthly and individual statements in English and Bangla with Noto Sans Bengali shaping.
+- Start New Month Wizard: 5-step close with Option C opening balances and optional manager handover.
+- Duties, Polls & Weekly Menu: Weekly duty turns with swap requests, food polls, and Sat–Fri menu.
+- Tools Hub: Smart AI forecast, notices, QR invites, and activity log.
+- Offline Sync & Security: Offline queue, EN/BN language switch, dark/light themes, PIN lock, per-mess RLS, and in-app account deletion.
 
 ## Download
 - arm64 (27.2 MB, most phones): https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk
