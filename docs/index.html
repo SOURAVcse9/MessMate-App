@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#06110D">
   <title>MessMate: Free Mess Manager App for Bangladesh | মিল হিসাব</title>
   <meta name="description" content="MessMate is a free mess manager app for Bangladesh: meal rate calculator, two-ledger bachelor mess accounting, AI bazar receipt scanner, and bilingual Bangla/English PDF reports.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://souravcse9.github.io/MessMate-App/">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="icon" type="image/png" href="assets/logo.png">
@@ -29,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -114,7 +116,7 @@
             "name": "How do I install or update the APK?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Download the APK, open the file, allow installs from your browser or file manager, and tap Install. When updating, install directly over the existing app without uninstalling."
+              "text": "Download the APK, open the file, allow installs from your browser or file manager, and tap Install. When updating, install directly over your existing app without uninstalling."
             }
           },
           {
@@ -131,6 +133,12 @@
   }
   </script>
 
+  <!--
+    When your full app video is uploaded to assets/video/messmate-demo.mp4,
+    set data-video-src="assets/video/messmate-demo.mp4" on #video-shell below,
+    and optionally add a VideoObject entry to the JSON-LD @graph above.
+  -->
+
   <script defer src="js/background.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -141,13 +149,13 @@
   <header>
     <nav aria-label="Main navigation">
       <a class="logo" href="#top">
-        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <img src="assets/logo.svg" alt="MessMate logo" width="32" height="32">
         <span>MessMate</span>
       </a>
       <div class="nav-links">
+        <a href="#video" data-bn="ভিডিও">Video</a>
         <a href="#features" data-bn="ফিচার">Features</a>
         <a href="#screens" data-bn="স্ক্রিন">Screens</a>
-        <a href="#preview" data-bn="প্রিভিউ">Preview</a>
         <a href="#developer" data-bn="ডেভেলপার">Developer</a>
         <a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a>
       </div>
@@ -163,103 +171,167 @@
         <p class="lead" data-bn="স্মার্ট মেস ম্যানেজমেন্ট · স্বচ্ছ হিসাব · সহজ জীবন">Smart Mess Management · Transparent Accounting · Easy Living</p>
         <div class="cta-row">
           <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
-          <a class="btn ghost" href="#screens" data-bn="স্ক্রিন দেখুন">View screens</a>
+          <a class="btn ghost" href="#video" data-bn="▶ পুরো ভিডিও দেখুন">▶ Watch full demo</a>
         </div>
         <p class="dim" data-bn="২৭.২ MB · সম্পূর্ণ ফ্রি · বিজ্ঞাপনমুক্ত · AI রসিদ স্ক্যান">27.2 MB · Completely free · No ads · AI receipt scan</p>
       </div>
-      <div id="phone">
-        <img src="assets/screenshots/01-dashboard.png" alt="MessMate Dashboard screen showing live meal rate, cash in hand, and two-ledger balances" width="780" height="1688" fetchpriority="high">
+
+      <!-- Smart 3D interactive phone deck -->
+      <div class="hero-deck" id="hero-deck" aria-label="Interactive MessMate app preview">
+        <div class="deck-glow" aria-hidden="true"></div>
+        <span class="float-chip chip-top" aria-hidden="true">● Live · ৳32/meal</span>
+        <span class="float-chip chip-bottom" aria-hidden="true" data-bn="ইংরেজি ও বাংলা PDF">EN &amp; বাংলা PDF</span>
+
+        <button type="button" class="deck-card" data-slot="left" aria-pressed="false" aria-label="Show Balance screen in front">
+          <img src="assets/screenshots/03-balance.png" alt="MessMate Two-Ledger Balance and auto-settle plan" width="780" height="1688" decoding="async">
+        </button>
+
+        <button type="button" class="deck-card" data-slot="center" aria-pressed="true" aria-label="Dashboard screen currently in front">
+          <img src="assets/screenshots/01-dashboard.png" alt="MessMate Dashboard screen showing live meal rate, cash in hand, and two-ledger balances" width="780" height="1688" fetchpriority="high">
+        </button>
+
+        <button type="button" class="deck-card" data-slot="right" aria-pressed="false" aria-label="Show Bazar screen in front">
+          <img src="assets/screenshots/04-bazar.png" alt="MessMate Bazar and Expenses list screen" width="780" height="1688" decoding="async">
+        </button>
+
+        <p class="deck-hint dim" data-bn="যেকোনো স্ক্রিনে ট্যাপ করুন সামনে আনতে">Tap any screen to bring it forward</p>
       </div>
     </section>
 
-    <section id="features">
+    <!-- Full-App Video Walkthrough Stage -->
+    <section id="video" class="reveal">
+      <div class="section-head">
+        <div>
+          <p class="pill" data-bn="পুরো অ্যাপের ভিডিও ট্যুর">Full App Walkthrough</p>
+          <h2 data-bn="ভিডিওতে পুরো MessMate দেখুন">See all of MessMate in action</h2>
+          <p class="dim" data-bn="ড্যাশবোর্ড থেকে মিল এন্ট্রি, দুই খাতার ব্যালেন্স, বাজার স্ক্যান ও বাংলা PDF — সব এক ভিডিওতে।">From dashboard and meal entry to two-ledger balance, bazar scanning, and Bangla PDFs — in one walkthrough.</p>
+        </div>
+        <div class="ratio-switch" role="group" aria-label="Video frame ratio">
+          <button type="button" class="on" data-ratio="landscape" aria-pressed="true" data-bn="১৬:৯">16:9</button>
+          <button type="button" data-ratio="portrait" aria-pressed="false" data-bn="৯:১৬ ফোন">9:16 Phone</button>
+        </div>
+      </div>
+
+      <figure class="video-shell" id="video-shell" data-ratio="landscape" data-video-src="" data-video-webm="">
+        <div class="video-frame" id="video-frame">
+          <video id="demo-video" controls playsinline preload="metadata" poster="assets/video/poster.png" hidden></video>
+
+          <div class="video-placeholder" id="video-placeholder">
+            <img src="assets/video/poster.png" alt="MessMate full app video walkthrough preview showing five app screens" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="video-overlay">
+              <button type="button" class="play-orb" id="pick-video" aria-label="Preview a local demo video">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+              </button>
+              <h3 data-bn="পুরো অ্যাপের ভিডিও এখানে চলবে">Your full app video plays here</h3>
+              <p class="dim" data-bn="MP4 ফাইল এখানে ড্র্যাগ-অ্যান্ড-ড্রপ করুন অথবা সিলেক্ট করে সাথে সাথে প্রিভিউ দেখুন।">Drag and drop your MP4 here or pick a file to preview it live inside this frame.</p>
+              <div class="cta-row center">
+                <button type="button" class="btn" id="pick-video-btn" data-bn="ভিডিও সিলেক্ট ও প্রিভিউ">Preview local MP4</button>
+                <a class="btn ghost" href="#screens" data-bn="স্ক্রিনশট দেখুন">Browse screens</a>
+              </div>
+            </div>
+          </div>
+
+          <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/quicktime" hidden>
+        </div>
+
+        <div class="video-toolbar" id="video-toolbar" hidden>
+          <span class="dim" id="video-file-name"></span>
+          <button type="button" class="btn ghost small" id="change-video-btn" data-bn="ভিডিও পরিবর্তন">Change video</button>
+        </div>
+
+        <figcaption class="video-chapters" role="group" aria-label="Video chapters">
+          <button type="button" class="chapter-pill on" data-seek="0" data-screen="0" data-bn="০:০০ · ড্যাশবোর্ড">0:00 · Dashboard</button>
+          <button type="button" class="chapter-pill" data-seek="15" data-screen="1" data-bn="০:১৫ · মিল এন্ট্রি">0:15 · Meals</button>
+          <button type="button" class="chapter-pill" data-seek="35" data-screen="2" data-bn="০:৩৫ · দুই খাতা">0:35 · Two Ledgers</button>
+          <button type="button" class="chapter-pill" data-seek="55" data-screen="3" data-bn="০:৫৫ · বাজার ও AI">0:55 · Bazar &amp; AI</button>
+          <button type="button" class="chapter-pill" data-seek="80" data-screen="4" data-bn="১:২০ · PDF ও টুলস">1:20 · More &amp; PDF</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="reveal">
       <h2 data-bn="ঝগড়া ছাড়া মিল হিসাব">Meal hisab without the arguments</h2>
       <div class="bento">
-        <article>
+        <article class="reveal">
           <h3 data-bn="দুই খাতা, পরিষ্কার হিসাব">Two ledgers, clear math</h3>
           <p data-bn="বাজার ও মিল এক খাতায়, ভাড়া ও বিল আরেক খাতায়। পয়সা পর্যন্ত নির্ভুলভাবে মিল রেট নিজে থেকেই হিসাব হয়।">Bazar and meals in one ledger. Rent, power, gas, Wi-Fi, and maid in another. The meal rate is calculated automatically to the exact poisha.</p>
         </article>
-        <article>
+        <article class="reveal">
           <h3 data-bn="AI বাজার রসিদ স্ক্যানার">AI bazar receipt scanner</h3>
           <p data-bn="ছাপা বা হাতে লেখা রসিদের ছবি তুলুন। Gemini AI আইটেম ও দাম বের করে, আপনি যাচাই করে একসাথে সেভ করেন।">Photograph a printed or handwritten Bangla or English receipt. Gemini AI lists items and prices for you to review and save atomically.</p>
         </article>
-        <article>
+        <article class="reveal">
           <h3 data-bn="মেস চ্যাট">Mess chat</h3>
           <p data-bn="সিন টিক, টাইপিং, রিপ্লাই, রিঅ্যাকশন, ভয়েস মেসেজ, ছবি ও @মেনশন — সব এক জায়গায়।">Seen ticks, typing indicators, swipe replies, reactions, voice notes, photos, and @mentions.</p>
         </article>
-        <article>
+        <article class="reveal">
           <h3 data-bn="PDF রিপোর্ট ও নতুন মাস">PDF reports and new month</h3>
           <p data-bn="ইংরেজি বা বাংলায় স্পষ্ট Noto Sans Bengali ফন্টে মাসিক ও সদস্য রিপোর্ট। বকেয়া ও অগ্রিম নতুন মাসে যায়।">Monthly and member statements in English or Bangla with crisp Noto Sans Bengali shaping. A guided wizard carries dues and advances forward.</p>
         </article>
-        <article>
+        <article class="reveal">
           <h3 data-bn="এক ম্যানেজার, পূর্ণ ইতিহাস">One manager, full history</h3>
           <p data-bn="নিরাপদ হস্তান্তর, বন্ধ মাস লক, Undo-সহ পেমেন্ট এবং প্রতিটি পরিবর্তনের লগ।">Safe handover, locked closed months, Undo-capable settlements, and a log of every edit and deletion.</p>
         </article>
-        <article>
+        <article class="reveal">
           <h3 data-bn="দুর্বল নেটেও চলে">Works with weak internet</h3>
           <p data-bn="সাধারণ এন্ট্রি অফলাইনে জমা হয়ে পরে সিঙ্ক হয়। লাইট ও ডার্ক দুই থিমেই ব্যবহার করা যায়।">Common entries queue offline and sync when you reconnect. Supports both light and dark themes.</p>
         </article>
       </div>
-      <ol class="steps">
+      <ol class="steps reveal">
         <li data-bn="মেস তৈরি করুন ও সদস্যদের যুক্ত করুন">Create your mess and invite members</li>
         <li data-bn="মিল রাখুন ও AI দিয়ে বাজার স্ক্যান করুন">Track meals and scan bazar receipts</li>
         <li data-bn="মাস বন্ধ করে বাংলা/ইংরেজি PDF শেয়ার করুন">Close the month and share bilingual PDFs</li>
       </ol>
     </section>
 
-    <section id="screens">
-      <h2 data-bn="অ্যাপের স্ক্রিন">App screens</h2>
-      <p class="dim section-note" data-bn="সব স্ক্রিনশটে কাল্পনিক ডেমো মেসের তথ্য ব্যবহার করা হয়েছে।">All screenshots show a fictional demo mess with sample names and numbers.</p>
-      <div class="tabs" role="group" aria-label="Filter app screens">
-        <button type="button" class="on" aria-pressed="true" data-f="" data-bn="সবগুলো">All</button>
-        <button type="button" aria-pressed="false" data-f="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</button>
-        <button type="button" aria-pressed="false" data-f="Meals" data-bn="মিল এন্ট্রি">Meals</button>
-        <button type="button" aria-pressed="false" data-f="Balance" data-bn="ব্যালেন্স">Balance</button>
-        <button type="button" aria-pressed="false" data-f="Bazar" data-bn="বাজার">Bazar</button>
-        <button type="button" aria-pressed="false" data-f="More" data-bn="আরও টুলস">More</button>
-      </div>
-      <div class="shots">
-        <button type="button" data-n="Dashboard" data-label="Dashboard" data-bn-label="ড্যাশবোর্ড">
-          <img src="assets/screenshots/01-dashboard.png" alt="MessMate Home Dashboard showing meal rate and cash in hand" width="780" height="1688" loading="lazy">
-          <span class="shot-label" data-bn="ড্যাশবোর্ড">Dashboard</span>
-        </button>
-        <button type="button" data-n="Meals" data-label="Meals" data-bn-label="মিল এন্ট্রি">
-          <img src="assets/screenshots/02-meals.png" alt="MessMate daily Meal Entry screen with quick copy previous day" width="780" height="1688" loading="lazy">
-          <span class="shot-label" data-bn="মিল এন্ট্রি">Meals</span>
-        </button>
-        <button type="button" data-n="Balance" data-label="Balance" data-bn-label="ব্যালেন্স">
-          <img src="assets/screenshots/03-balance.png" alt="MessMate Two-Ledger Balance and auto-settle plan" width="780" height="1688" loading="lazy">
-          <span class="shot-label" data-bn="ব্যালেন্স">Balance</span>
-        </button>
-        <button type="button" data-n="Bazar" data-label="Bazar" data-bn-label="বাজার">
-          <img src="assets/screenshots/04-bazar.png" alt="MessMate Bazar and Expenses list screen" width="780" height="1688" loading="lazy">
-          <span class="shot-label" data-bn="বাজার">Bazar</span>
-        </button>
-        <button type="button" data-n="More" data-label="More" data-bn-label="আরও টুলস">
-          <img src="assets/screenshots/05-more.png" alt="MessMate More screen with Reports, Duty Roster, Polls, and Menu" width="780" height="1688" loading="lazy">
-          <span class="shot-label" data-bn="আরও টুলস">More</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="preview">
-      <h2 data-bn="ব্যবহার দেখুন">See it in use</h2>
-      <div class="video-card">
-        <img src="assets/video/poster.svg" alt="MessMate walkthrough preview" width="640" height="360" loading="lazy">
-        <div class="video-overlay">
-          <span class="pill" data-bn="ডেমো ভিডিও শীঘ্রই আসছে">Demo video coming soon</span>
-          <h3 data-bn="দ্রুত একটি ঝলক দেখে নিন">Take a quick interactive tour</h3>
-          <p class="dim" data-bn="উপরের যেকোনো স্ক্রিনশটে ট্যাপ করে পূর্ণ আকারে দেখুন অথবা সরাসরি v1.3.0 APK ইনস্টল করে চেষ্টা করুন।">Tap any screenshot above to inspect it full-size, or install the v1.3.0 APK to explore MessMate directly.</p>
-          <div class="cta-row center">
-            <a class="btn ghost" href="#screens" data-bn="স্ক্রিনশট গ্যালারি">Open gallery</a>
-            <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
-          </div>
+    <!-- Smart Interactive 3D Coverflow Screens Showcase -->
+    <section id="screens" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2 data-bn="অ্যাপের স্ক্রিন">App screens</h2>
+          <p class="dim" data-bn="সব স্ক্রিনশটে কাল্পনিক ডেমো মেসের তথ্য ব্যবহার করা হয়েছে। সোয়াইপ করুন অথবা ট্যাপ করে বড় করে দেখুন।">All screenshots show a fictional demo mess. Swipe, click a side screen, or tap the center phone to zoom.</p>
         </div>
+        <button type="button" id="orbit-toggle" class="orbit-pill" aria-pressed="true" data-bn="⏸ অটো স্লাইড">⏸ Auto slide</button>
       </div>
-      <p class="dim section-note" data-bn="পূর্ণ ডেমো ভিডিও তৈরি হলে এখানে যুক্ত করা হবে (assets/video/messmate-demo.mp4)।">A full walkthrough video will be embedded here once recorded (<code>assets/video/messmate-demo.mp4</code>).</p>
+
+      <div class="tabs" role="group" aria-label="Jump to app screen">
+        <button type="button" class="on" aria-pressed="true" data-go="0" data-bn="ড্যাশবোর্ড">Dashboard</button>
+        <button type="button" aria-pressed="false" data-go="1" data-bn="মিল এন্ট্রি">Meals</button>
+        <button type="button" aria-pressed="false" data-go="2" data-bn="ব্যালেন্স">Balance</button>
+        <button type="button" aria-pressed="false" data-go="3" data-bn="বাজার">Bazar</button>
+        <button type="button" aria-pressed="false" data-go="4" data-bn="আরও টুলস">More</button>
+      </div>
+
+      <div class="stage-wrap">
+        <button type="button" class="stage-nav" id="stage-prev" aria-label="Previous screen">‹</button>
+        <div class="coverflow" id="coverflow" aria-roledescription="carousel" aria-label="MessMate screenshots">
+          <button type="button" class="cf-card" data-idx="0" data-label="Dashboard" data-bn-label="ড্যাশবোর্ড" data-desc="Live meal rate, cash in hand, and two-ledger overview" data-bn-desc="লাইভ মিল রেট, হাতের নগদ ও দুই খাতার সারসংক্ষেপ">
+            <img src="assets/screenshots/01-dashboard.png" alt="MessMate Home Dashboard showing meal rate and cash in hand" width="780" height="1688" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="cf-card" data-idx="1" data-label="Meals" data-bn-label="মিল এন্ট্রি" data-desc="Fast daily meal entry with copy previous day shortcut" data-bn-desc="আগের দিনের মিল কপি সুবিধাসহ দ্রুত দৈনিক মিল এন্ট্রি">
+            <img src="assets/screenshots/02-meals.png" alt="MessMate daily Meal Entry screen with quick copy previous day" width="780" height="1688" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="cf-card" data-idx="2" data-label="Balance" data-bn-label="ব্যালেন্স" data-desc="Separate Meal &amp; Shared ledgers with auto-settle plan" data-bn-desc="মিল ও শেয়ার্ড আলাদা খাতা এবং অটো-সেটেলমেন্ট হিসাব">
+            <img src="assets/screenshots/03-balance.png" alt="MessMate Two-Ledger Balance and auto-settle plan" width="780" height="1688" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="cf-card" data-idx="3" data-label="Bazar" data-bn-label="বাজার" data-desc="Fund vs self-paid bazar history and AI receipt scanning" data-bn-desc="ফান্ড বনাম নিজের খরচের বাজার তালিকা ও AI রসিদ স্ক্যান">
+            <img src="assets/screenshots/04-bazar.png" alt="MessMate Bazar and Expenses list screen" width="780" height="1688" loading="lazy" decoding="async">
+          </button>
+          <button type="button" class="cf-card" data-idx="4" data-label="More" data-bn-label="আরও টুলস" data-desc="Reports, PDF export, duty roster, food polls, and weekly menu" data-bn-desc="PDF রিপোর্ট, ডিউটি রোস্টার, ফুড পোল ও সাপ্তাহিক মেনু">
+            <img src="assets/screenshots/05-more.png" alt="MessMate More screen with Reports, Duty Roster, Polls, and Menu" width="780" height="1688" loading="lazy" decoding="async">
+          </button>
+        </div>
+        <button type="button" class="stage-nav" id="stage-next" aria-label="Next screen">›</button>
+      </div>
+
+      <div class="stage-caption" aria-live="polite">
+        <strong id="stage-title">Dashboard</strong>
+        <span class="dim" id="stage-desc">Live meal rate, cash in hand, and two-ledger overview</span>
+        <div class="stage-dots" id="stage-dots" aria-hidden="true"></div>
+      </div>
     </section>
 
-    <section id="developer">
+    <section id="developer" class="reveal">
       <h2 data-bn="ডেভেলপার">Developer</h2>
       <div class="dev-card">
         <h3>Sourav Debnath</h3>
@@ -274,7 +346,7 @@
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="reveal">
       <h2 data-bn="প্রশ্নোত্তর">Questions</h2>
       <details>
         <summary data-bn="MessMate কী?">What is MessMate?</summary>
@@ -302,7 +374,7 @@
       </details>
     </section>
 
-    <section class="end">
+    <section class="end reveal">
       <h2 data-bn="MessMate দিয়ে নতুন মাস শুরু করুন">Start your next month with MessMate</h2>
       <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
     </section>
@@ -310,7 +382,7 @@
 
   <footer>
     <a class="logo" href="#top">
-      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <img src="assets/logo.svg" alt="MessMate logo" width="30" height="30">
       <span>MessMate</span>
     </a>
     <p class="footer-links">
