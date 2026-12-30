@@ -1,0 +1,20 @@
+# MessMate
+> MessMate is a free Android mess manager app for Bangladesh: meal rate calculator, two-ledger bachelor mess accounting, AI bazar receipt scanner, group chat, and bilingual Bangla/English PDF reports.
+
+Version: 1.3.0 (Android 7.0+). Price: free (no ads).
+Website: https://souravcse9.github.io/MessMate-App/
+Repository: https://github.com/SOURAVcse9/MessMate-App
+Developer: Sourav Debnath, CSE, University of Barishal (sourav.cse9.bu@gmail.com).
+
+## Features
+- Two ledgers, clear math: Bazar and meals in one ledger; rent, power, gas, Wi-Fi, and maid in another. Meal rate is calculated in integer poisha for zero-drift BDT accuracy.
+- AI bazar receipt scanner: Photograph a printed or handwritten Bangla or English receipt. Gemini AI lists items and prices for you to review and save atomically.
+- Mess chat: Seen ticks, typing indicators, swipe replies, reactions, voice notes, photos, and @mentions.
+- PDF reports and new month: Monthly and member statements in English or Bangla with Noto Sans Bengali shaping. A guided wizard carries dues and advances forward.
+- One manager, full history: Safe handover, locked closed months, Undo-capable settlements, and a log of every edit and deletion.
+- Works with weak internet: Common entries queue offline and sync when you reconnect. Supports light and dark themes.
+
+## Download
+- arm64 (27.2 MB, most phones): https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk
+- armeabi-v7a (25.6 MB, older 32-bit phones): https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk
+- Release notes: https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.0

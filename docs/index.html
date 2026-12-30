@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06110D">
+  <title>MessMate: Free Mess Manager App for Bangladesh | মিল হিসাব</title>
+  <meta name="description" content="MessMate is a free mess manager app for Bangladesh: meal rate calculator, two-ledger bachelor mess accounting, AI bazar receipt scanner, and bilingual Bangla/English PDF reports.">
+  <link rel="canonical" href="https://souravcse9.github.io/MessMate-App/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MessMate">
+  <meta property="og:title" content="MessMate: Free Mess Manager App for Bangladesh | মিল হিসাব">
+  <meta property="og:description" content="Free Android mess manager app for Bangladesh with two-ledger accounting, AI bazar receipt scanner, group chat, and Bangla/English PDF reports.">
+  <meta property="og:url" content="https://souravcse9.github.io/MessMate-App/">
+  <meta property="og:image" content="https://souravcse9.github.io/MessMate-App/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MessMate v1.3.0 — Smart Mess Manager for Bangladesh">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MessMate: Free Mess Manager App for Bangladesh | মিল হিসাব">
+  <meta name="twitter:description" content="Two-ledger accounting, AI bazar receipt scanner, group chat, and Bangla/English PDF reports for bachelor messes in Bangladesh.">
+  <meta name="twitter:image" content="https://souravcse9.github.io/MessMate-App/assets/og.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MobileApplication",
+        "name": "MessMate",
+        "alternateName": "মেসমেট",
+        "url": "https://souravcse9.github.io/MessMate-App/",
+        "operatingSystem": "Android 7.0+",
+        "applicationCategory": "FinanceApplication",
+        "softwareVersion": "1.3.0",
+        "fileSize": "27.2MB",
+        "inLanguage": ["en", "bn"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BDT"
+        },
+        "downloadUrl": "https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk",
+        "screenshot": [
+          "https://souravcse9.github.io/MessMate-App/assets/screenshots/01-dashboard.png",
+          "https://souravcse9.github.io/MessMate-App/assets/screenshots/02-meals.png",
+          "https://souravcse9.github.io/MessMate-App/assets/screenshots/03-balance.png",
+          "https://souravcse9.github.io/MessMate-App/assets/screenshots/04-bazar.png",
+          "https://souravcse9.github.io/MessMate-App/assets/screenshots/05-more.png"
+        ],
+        "featureList": [
+          "Two ledgers, clear math",
+          "AI bazar receipt scanner",
+          "Mess chat with voice notes and mentions",
+          "Bilingual PDF reports and new month wizard",
+          "One manager, full history",
+          "Offline cache and weak internet sync"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Sourav Debnath",
+          "email": "sourav.cse9.bu@gmail.com",
+          "url": "https://github.com/SOURAVcse9",
+          "alumniOf": "University of Barishal"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MessMate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MessMate is a free Android mess manager app for bachelor messes, students, and shared apartments in Bangladesh."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does MessMate calculate meal rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meal rate = (opening stock + bazar − closing stock) ÷ total meals, computed in integer poisha for zero-drift BDT accuracy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I scan a Bangla bazar receipt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Add Bazar, tap Scan receipt, check the editable item list and total, then confirm. It requires internet, and the photo is processed by Google Gemini."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, MessMate is completely free with no ads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install or update the APK?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the APK, open the file, allow installs from your browser or file manager, and tap Install. When updating, install directly over the existing app without uninstalling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my data safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Data is stored online with per-mess access rules (RLS), and an optional PIN locks the app. You can request account deletion directly inside Settings."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script defer src="js/background.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <i id="bar" aria-hidden="true"></i>
+
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#top">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>MessMate</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-bn="ফিচার">Features</a>
+        <a href="#screens" data-bn="স্ক্রিন">Screens</a>
+        <a href="#preview" data-bn="প্রিভিউ">Preview</a>
+        <a href="#developer" data-bn="ডেভেলপার">Developer</a>
+        <a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a>
+      </div>
+      <button type="button" id="lang" aria-pressed="false" aria-label="Switch language to Bangla">বাংলা</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="pill">v1.3.0 · Android 7.0+</p>
+        <h1 data-bn="MessMate, বাংলাদেশের মেস ম্যানেজার অ্যাপ">MessMate, the mess manager app for Bangladesh</h1>
+        <p class="lead" data-bn="স্মার্ট মেস ম্যানেজমেন্ট · স্বচ্ছ হিসাব · সহজ জীবন">Smart Mess Management · Transparent Accounting · Easy Living</p>
+        <div class="cta-row">
+          <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
+          <a class="btn ghost" href="#screens" data-bn="স্ক্রিন দেখুন">View screens</a>
+        </div>
+        <p class="dim" data-bn="২৭.২ MB · সম্পূর্ণ ফ্রি · বিজ্ঞাপনমুক্ত · AI রসিদ স্ক্যান">27.2 MB · Completely free · No ads · AI receipt scan</p>
+      </div>
+      <div id="phone">
+        <img src="assets/screenshots/01-dashboard.png" alt="MessMate Dashboard screen showing live meal rate, cash in hand, and two-ledger balances" width="780" height="1688" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-bn="ঝগড়া ছাড়া মিল হিসাব">Meal hisab without the arguments</h2>
+      <div class="bento">
+        <article>
+          <h3 data-bn="দুই খাতা, পরিষ্কার হিসাব">Two ledgers, clear math</h3>
+          <p data-bn="বাজার ও মিল এক খাতায়, ভাড়া ও বিল আরেক খাতায়। পয়সা পর্যন্ত নির্ভুলভাবে মিল রেট নিজে থেকেই হিসাব হয়।">Bazar and meals in one ledger. Rent, power, gas, Wi-Fi, and maid in another. The meal rate is calculated automatically to the exact poisha.</p>
+        </article>
+        <article>
+          <h3 data-bn="AI বাজার রসিদ স্ক্যানার">AI bazar receipt scanner</h3>
+          <p data-bn="ছাপা বা হাতে লেখা রসিদের ছবি তুলুন। Gemini AI আইটেম ও দাম বের করে, আপনি যাচাই করে একসাথে সেভ করেন।">Photograph a printed or handwritten Bangla or English receipt. Gemini AI lists items and prices for you to review and save atomically.</p>
+        </article>
+        <article>
+          <h3 data-bn="মেস চ্যাট">Mess chat</h3>
+          <p data-bn="সিন টিক, টাইপিং, রিপ্লাই, রিঅ্যাকশন, ভয়েস মেসেজ, ছবি ও @মেনশন — সব এক জায়গায়।">Seen ticks, typing indicators, swipe replies, reactions, voice notes, photos, and @mentions.</p>
+        </article>
+        <article>
+          <h3 data-bn="PDF রিপোর্ট ও নতুন মাস">PDF reports and new month</h3>
+          <p data-bn="ইংরেজি বা বাংলায় স্পষ্ট Noto Sans Bengali ফন্টে মাসিক ও সদস্য রিপোর্ট। বকেয়া ও অগ্রিম নতুন মাসে যায়।">Monthly and member statements in English or Bangla with crisp Noto Sans Bengali shaping. A guided wizard carries dues and advances forward.</p>
+        </article>
+        <article>
+          <h3 data-bn="এক ম্যানেজার, পূর্ণ ইতিহাস">One manager, full history</h3>
+          <p data-bn="নিরাপদ হস্তান্তর, বন্ধ মাস লক, Undo-সহ পেমেন্ট এবং প্রতিটি পরিবর্তনের লগ।">Safe handover, locked closed months, Undo-capable settlements, and a log of every edit and deletion.</p>
+        </article>
+        <article>
+          <h3 data-bn="দুর্বল নেটেও চলে">Works with weak internet</h3>
+          <p data-bn="সাধারণ এন্ট্রি অফলাইনে জমা হয়ে পরে সিঙ্ক হয়। লাইট ও ডার্ক দুই থিমেই ব্যবহার করা যায়।">Common entries queue offline and sync when you reconnect. Supports both light and dark themes.</p>
+        </article>
+      </div>
+      <ol class="steps">
+        <li data-bn="মেস তৈরি করুন ও সদস্যদের যুক্ত করুন">Create your mess and invite members</li>
+        <li data-bn="মিল রাখুন ও AI দিয়ে বাজার স্ক্যান করুন">Track meals and scan bazar receipts</li>
+        <li data-bn="মাস বন্ধ করে বাংলা/ইংরেজি PDF শেয়ার করুন">Close the month and share bilingual PDFs</li>
+      </ol>
+    </section>
+
+    <section id="screens">
+      <h2 data-bn="অ্যাপের স্ক্রিন">App screens</h2>
+      <p class="dim section-note" data-bn="সব স্ক্রিনশটে কাল্পনিক ডেমো মেসের তথ্য ব্যবহার করা হয়েছে।">All screenshots show a fictional demo mess with sample names and numbers.</p>
+      <div class="tabs" role="group" aria-label="Filter app screens">
+        <button type="button" class="on" aria-pressed="true" data-f="" data-bn="সবগুলো">All</button>
+        <button type="button" aria-pressed="false" data-f="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</button>
+        <button type="button" aria-pressed="false" data-f="Meals" data-bn="মিল এন্ট্রি">Meals</button>
+        <button type="button" aria-pressed="false" data-f="Balance" data-bn="ব্যালেন্স">Balance</button>
+        <button type="button" aria-pressed="false" data-f="Bazar" data-bn="বাজার">Bazar</button>
+        <button type="button" aria-pressed="false" data-f="More" data-bn="আরও টুলস">More</button>
+      </div>
+      <div class="shots">
+        <button type="button" data-n="Dashboard" data-label="Dashboard" data-bn-label="ড্যাশবোর্ড">
+          <img src="assets/screenshots/01-dashboard.png" alt="MessMate Home Dashboard showing meal rate and cash in hand" width="780" height="1688" loading="lazy">
+          <span class="shot-label" data-bn="ড্যাশবোর্ড">Dashboard</span>
+        </button>
+        <button type="button" data-n="Meals" data-label="Meals" data-bn-label="মিল এন্ট্রি">
+          <img src="assets/screenshots/02-meals.png" alt="MessMate daily Meal Entry screen with quick copy previous day" width="780" height="1688" loading="lazy">
+          <span class="shot-label" data-bn="মিল এন্ট্রি">Meals</span>
+        </button>
+        <button type="button" data-n="Balance" data-label="Balance" data-bn-label="ব্যালেন্স">
+          <img src="assets/screenshots/03-balance.png" alt="MessMate Two-Ledger Balance and auto-settle plan" width="780" height="1688" loading="lazy">
+          <span class="shot-label" data-bn="ব্যালেন্স">Balance</span>
+        </button>
+        <button type="button" data-n="Bazar" data-label="Bazar" data-bn-label="বাজার">
+          <img src="assets/screenshots/04-bazar.png" alt="MessMate Bazar and Expenses list screen" width="780" height="1688" loading="lazy">
+          <span class="shot-label" data-bn="বাজার">Bazar</span>
+        </button>
+        <button type="button" data-n="More" data-label="More" data-bn-label="আরও টুলস">
+          <img src="assets/screenshots/05-more.png" alt="MessMate More screen with Reports, Duty Roster, Polls, and Menu" width="780" height="1688" loading="lazy">
+          <span class="shot-label" data-bn="আরও টুলস">More</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="preview">
+      <h2 data-bn="ব্যবহার দেখুন">See it in use</h2>
+      <div class="video-card">
+        <img src="assets/video/poster.svg" alt="MessMate walkthrough preview" width="640" height="360" loading="lazy">
+        <div class="video-overlay">
+          <span class="pill" data-bn="ডেমো ভিডিও শীঘ্রই আসছে">Demo video coming soon</span>
+          <h3 data-bn="দ্রুত একটি ঝলক দেখে নিন">Take a quick interactive tour</h3>
+          <p class="dim" data-bn="উপরের যেকোনো স্ক্রিনশটে ট্যাপ করে পূর্ণ আকারে দেখুন অথবা সরাসরি v1.3.0 APK ইনস্টল করে চেষ্টা করুন।">Tap any screenshot above to inspect it full-size, or install the v1.3.0 APK to explore MessMate directly.</p>
+          <div class="cta-row center">
+            <a class="btn ghost" href="#screens" data-bn="স্ক্রিনশট গ্যালারি">Open gallery</a>
+            <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
+          </div>
+        </div>
+      </div>
+      <p class="dim section-note" data-bn="পূর্ণ ডেমো ভিডিও তৈরি হলে এখানে যুক্ত করা হবে (assets/video/messmate-demo.mp4)।">A full walkthrough video will be embedded here once recorded (<code>assets/video/messmate-demo.mp4</code>).</p>
+    </section>
+
+    <section id="developer">
+      <h2 data-bn="ডেভেলপার">Developer</h2>
+      <div class="dev-card">
+        <h3>Sourav Debnath</h3>
+        <p class="dim">Computer Science &amp; Engineering, University of Barishal</p>
+        <p data-bn="ব্যাচেলর মেসের হিসাবের ঝামেলা কমাতে আধুনিক মোবাইল ও AI প্রযুক্তি দিয়ে আমি MessMate বানিয়েছি।">I built MessMate to take the headache out of bachelor mess accounts, using modern mobile and AI tools.</p>
+        <div class="cta-row">
+          <a class="btn" href="mailto:sourav.cse9.bu@gmail.com" data-bn="ইমেইল">Email</a>
+          <button type="button" class="btn ghost" id="copy" data-mail="sourav.cse9.bu@gmail.com" data-bn="ইমেইল কপি">Copy email</button>
+          <a class="btn ghost" href="https://github.com/SOURAVcse9" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn ghost" href="mailto:sourav.cse9.bu@gmail.com?subject=MessMate%20feedback" data-bn="মতামত">Feedback</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 data-bn="প্রশ্নোত্তর">Questions</h2>
+      <details>
+        <summary data-bn="MessMate কী?">What is MessMate?</summary>
+        <p data-bn="MessMate বাংলাদেশের ব্যাচেলর মেস, শিক্ষার্থী ও শেয়ার্ড বাসার জন্য একটি ফ্রি অ্যান্ড্রয়েড অ্যাপ।">MessMate is a free Android mess manager app for bachelor messes, students, and shared apartments in Bangladesh.</p>
+      </details>
+      <details>
+        <summary data-bn="মিল রেট কীভাবে হিসাব হয়?">How does MessMate calculate meal rates?</summary>
+        <p data-bn="মিল রেট = (শুরুর স্টক + বাজার − শেষের স্টক) ÷ মোট মিল। রাউন্ডিং ভুল এড়াতে প্রতিটি টাকা পয়সা হিসাবে রাখা হয়।">Meal rate = (opening stock + bazar − closing stock) ÷ total meals, computed in integer poisha to prevent rounding drift.</p>
+      </details>
+      <details>
+        <summary data-bn="বাংলা রসিদ কীভাবে স্ক্যান করব?">How do I scan a Bangla bazar receipt?</summary>
+        <p data-bn="Add Bazar খুলে Scan receipt চাপুন, আইটেম ও মোট হিসাব যাচাই করে নিশ্চিত করুন। নেট লাগে; ছবি Google Gemini প্রসেস করে।">Open Add Bazar, tap Scan receipt, check the editable items and total, then confirm. It requires internet, and the photo is processed by Google Gemini.</p>
+      </details>
+      <details>
+        <summary data-bn="এটা কি ফ্রি?">Is it free?</summary>
+        <p data-bn="হ্যাঁ, MessMate সম্পূর্ণ ফ্রি এবং বিজ্ঞাপনমুক্ত।">Yes, MessMate is completely free with no ads.</p>
+      </details>
+      <details>
+        <summary data-bn="APK কীভাবে ইনস্টল বা আপডেট করব?">How do I install or update the APK?</summary>
+        <p data-bn="ডাউনলোড করে ফাইল খুলুন, ব্রাউজার থেকে ইনস্টল অনুমতি দিন, তারপর Install চাপুন। আপডেটের সময় পুরোনো অ্যাপ আনইনস্টল করবেন না।">Download it, open the file, allow installs from your browser or file manager, and tap Install. When updating, install directly over your existing app — do not uninstall.</p>
+      </details>
+      <details>
+        <summary data-bn="ডেটা কি নিরাপদ?">Is my data safe?</summary>
+        <p data-bn="প্রতিটি মেসের আলাদা অ্যাক্সেস নিয়ম (RLS) আছে, ঐচ্ছিক PIN লক এবং অ্যাপের ভেতর থেকেই অ্যাকাউন্ট মোছার অনুরোধ করা যায়।">Data is stored online with per-mess access rules (RLS), an optional PIN locks the app, and you can request account deletion directly inside Settings.</p>
+      </details>
+    </section>
+
+    <section class="end">
+      <h2 data-bn="MessMate দিয়ে নতুন মাস শুরু করুন">Start your next month with MessMate</h2>
+      <button type="button" class="btn" data-open="dl" data-bn="APK ডাউনলোড">Download APK</button>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#top">
+      <img src="assets/logo.svg" alt="" width="30" height="30">
+      <span>MessMate</span>
+    </a>
+    <p class="footer-links">
+      <a href="https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer" data-bn="v1.3.0 রিলিজ নোট">v1.3.0 release notes</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/SOURAVcse9/MessMate-App/releases" target="_blank" rel="noopener noreferrer" data-bn="সব রিলিজ">All releases</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/SOURAVcse9/MessMate-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+    <p class="dim" data-bn="© ২০২৬ MessMate · তৈরি করেছেন সৌরভ দেবনাথ">© 2026 MessMate · Built by Sourav Debnath</p>
+  </footer>
+
+  <dialog id="dl" aria-labelledby="dl-title">
+    <h3 id="dl-title" data-bn="ফোনের ধরন বেছে নিন">Choose your phone type</h3>
+    <p class="dim" data-bn="Android 7.0 বা তার নতুন সংস্করণের জন্য। ২০১৮-এর পরের প্রায় সব ফোনই arm64।">For Android 7.0 or newer. Almost every phone made after 2018 uses arm64.</p>
+    <a class="btn" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk">
+      <span data-bn="বেশিরভাগ ফোন: arm64 (২৭.২ MB)">Most phones: arm64 (27.2 MB)</span>
+    </a>
+    <a class="btn ghost" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk">
+      <span data-bn="পুরোনো ৩২-বিট ফোন: v7a (২৫.৬ MB)">Older 32-bit phones: v7a (25.6 MB)</span>
+    </a>
+    <details class="checksums">
+      <summary data-bn="SHA-256 চেকসাম (v1.3.0)">SHA-256 checksums (v1.3.0)</summary>
+      <p><strong>arm64:</strong> <code>49d10b9e26c5b1cf5c9c5b43a224a0508da65a56f30ac832620ebbb8024b889a</code></p>
+      <p><strong>v7a:</strong> <code>36e1d0019f63b929ed8513f8f65f50cfdc8948dbfed8cf6d15598187c31d1a23</code></p>
+    </details>
+    <p class="dialog-link"><a href="https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer" data-bn="সব রিলিজ ফাইল দেখুন">View release notes &amp; files</a></p>
+    <form method="dialog"><button type="submit" data-bn="বন্ধ করুন">Close</button></form>
+  </dialog>
+
+  <dialog id="box" aria-labelledby="box-caption">
+    <div class="box-stage">
+      <button type="button" class="box-nav" id="box-prev" aria-label="Previous screenshot">‹</button>
+      <img alt="">
+      <button type="button" class="box-nav" id="box-next" aria-label="Next screenshot">›</button>
+    </div>
+    <p id="box-caption"></p>
+    <form method="dialog"><button type="submit" data-bn="বন্ধ করুন">Close</button></form>
+  </dialog>
+</body>
+</html>

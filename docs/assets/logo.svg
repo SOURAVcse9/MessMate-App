@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept 1: Shared Bowl Roof (Home + Bowl + Fair Split) -->
+  <rect width="256" height="256" rx="56" fill="#0F5E4A"/>
+  <!-- Architectural gable roof sheltering the shared meal -->
+  <path d="M52 118 L128 54 L204 118" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chimney/warmth accent dot representing rising shared steam & light -->
+  <circle cx="128" cy="108" r="13" fill="#6EE7B7"/>
+  <!-- Shared rounded bowl divided subtly into two equal halves (fair accounting) -->
+  <path d="M58 138 H120 V192 A66 66 0 0 1 58 138 Z" fill="#FFFFFF"/>
+  <path d="M136 138 H198 A66 66 0 0 1 136 192 V138 Z" fill="#6EE7B7"/>
+  <!-- Clean base plate line -->
+  <rect x="92" y="196" width="72" height="14" rx="7" fill="#FFFFFF"/>
+</svg>
