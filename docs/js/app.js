@@ -353,7 +353,8 @@ function updateCalc() {
 
   const actualP = Math.max(0, openP + bazarP - closeP);
   const rateP = totalMeals > 0 ? Math.round(actualP / totalMeals) : 0;
-  const myCostP = Math.round(rateP * myMeals);
+  // Use exact unrounded meal rate (matching MessMate app's zero-drift poisha engine)
+  const myCostP = totalMeals > 0 ? Math.round((actualP * myMeals) / totalMeals) : 0;
   const balP = depositP - myCostP;
 
   $('#out-rate').textContent = `৳${fmtNum(rateP / 100, 2)}`;
