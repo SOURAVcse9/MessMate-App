@@ -54,7 +54,7 @@ function setStage(index) {
   currentIdx = ((index % n) + n) % n;
 
   cfCards.forEach((card, i) => {
-    card.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next');
+    card.classList.remove('is-center', 'is-prev', 'is-next', 'is-far-prev', 'is-far-next', 'is-hidden');
     let d = i - currentIdx;
     if (d > n / 2) d -= n;
     if (d < -n / 2) d += n;
@@ -62,12 +62,14 @@ function setStage(index) {
     if (d === 0) {
       card.classList.add('is-center');
       card.setAttribute('aria-current', 'true');
+      card.tabIndex = 0;
     } else {
       card.removeAttribute('aria-current');
-      if (d === -1) card.classList.add('is-prev');
-      else if (d === 1) card.classList.add('is-next');
-      else if (d <= -2) card.classList.add('is-far-prev');
-      else card.classList.add('is-far-next');
+      if (d === -1) { card.classList.add('is-prev'); card.tabIndex = 0; }
+      else if (d === 1) { card.classList.add('is-next'); card.tabIndex = 0; }
+      else if (d === -2) { card.classList.add('is-far-prev'); card.tabIndex = -1; }
+      else if (d === 2) { card.classList.add('is-far-next'); card.tabIndex = -1; }
+      else { card.classList.add('is-hidden'); card.tabIndex = -1; }
     }
   });
 
@@ -349,6 +351,16 @@ if (configuredSrc) {
   loadVideoSource(configuredSrc, videoShell.dataset.videoWebm?.trim() || '');
 }
 
+// Highlight active chapter pill automatically while video plays
+demoVideo.addEventListener('timeupdate', () => {
+  const t = demoVideo.currentTime;
+  let activeBtn = chapterBtns[0];
+  for (const btn of chapterBtns) {
+    if (t + 0.4 >= Number(btn.dataset.seek)) activeBtn = btn;
+  }
+  chapterBtns.forEach(b => b.classList.toggle('on', b === activeBtn));
+});
+
 function handleLocalFile(file) {
   if (!file || !file.type.startsWith('video/')) return;
   if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
@@ -389,12 +401,16 @@ chapterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
     chapterBtns.forEach(b => b.classList.toggle('on', b === btn));
     const seek = Number(btn.dataset.seek);
-    if (!demoVideo.hidden && demoVideo.readyState >= 1) {
-      demoVideo.currentTime = seek;
-      demoVideo.play().catch(() => {});
-    } else if (btn.dataset.screen !== undefined) {
+    if (!demoVideo.hidden) {
+      const doSeek = () => {
+        demoVideo.currentTime = seek;
+        demoVideo.play().catch(() => {});
+      };
+      if (demoVideo.readyState >= 1) doSeek();
+      else demoVideo.addEventListener('loadedmetadata', doSeek, { once: true });
+    }
+    if (btn.dataset.screen !== undefined) {
       setStage(Number(btn.dataset.screen));
-      document.querySelector('#screens')?.scrollIntoView({ behavior: 'smooth' });
     }
   });
 });

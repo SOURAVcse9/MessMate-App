@@ -738,6 +738,13 @@ footer {
   transform: translate3d(360px, 28px, -110px) rotateY(-28deg) scale(0.7);
 }
 
+.cf-card.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 40px, -180px) scale(0.55);
+}
+
 .stage-nav {
   width: 44px;
   height: 44px;
