@@ -1,0 +1,9 @@
+{
+  "tag_name": "v1.3.1",
+  "name": "v1.3.1 (Build 12)",
+  "published_at": "2026-12-31T05:38:00Z",
+  "html_url": "https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.1",
+  "arm64_bytes": 28485747,
+  "arm32_bytes": 26910653,
+  "body": "Notification deep-link routing & app audit fix release.\n\n### What's Fixed\n- **Notification Tap Deep-Link Routing:** Tapping notifications now opens the exact matching screen instead of About MessMate:\n  - Chat & `@mention` → Chat tab\n  - Meal & meal request → Meals tab\n  - Bazar / expense / bazar turn → Bazar tab\n  - Comments & objections → exact matching entry screen\n  - Notice, Deposit, Shared Expense, Poll, Duty, Month Close/Due, Support → respective screen\n  - Unknown or test notifications → Notifications screen (only `app_update` opens About MessMate)\n- **Cold-Start Tap Buffer & Stack Safety:** Notification taps received when the app is closed are buffered until launch completes, and the navigator pops cleanly before switching tabs.\n- **Notification Prefs & Sync Fixes:** Preserves all 16 mute preference categories on save, loads notification `data` payloads cleanly, updates push channel routing, and adds clearer EN/BN messages."
+}

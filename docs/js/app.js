@@ -199,13 +199,13 @@ async function loadLatestRelease() {
 
   releaseLoading = true;
   try {
-    const res = await fetch('https://api.github.com/repos/SOURAVcse9/MessMate-App/releases/latest', {
-      headers: { Accept: 'application/vnd.github+json' },
-    });
+    // Load bundled release.json from GitHub Pages CDN (fast, unlimited, zero API rate limits)
+    const localUrl = isBn ? '../assets/release.json' : 'assets/release.json';
+    let res = await fetch(localUrl, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
 
-    if (data.tag_name) {
+    if (data.name || data.tag_name) {
       verEl.textContent = data.name ? data.name.replace(/^MessMate\s+/i, '') : data.tag_name;
     }
     if (data.published_at && dateEl) {
@@ -219,12 +219,8 @@ async function loadLatestRelease() {
     if (data.html_url && linkEl) {
       linkEl.href = data.html_url;
     }
-    if (Array.isArray(data.assets)) {
-      const a64 = data.assets.find(a => /arm64/i.test(a.name));
-      const a32 = data.assets.find(a => /armeabi-v7a|v7a/i.test(a.name));
-      if (a64 && size64El && a64.size) size64El.textContent = `· ${formatBytesMB(a64.size)}`;
-      if (a32 && size32El && a32.size) size32El.textContent = `· ${formatBytesMB(a32.size)}`;
-    }
+    if (size64El && data.arm64_bytes) size64El.textContent = `· ${formatBytesMB(data.arm64_bytes)}`;
+    if (size32El && data.arm32_bytes) size32El.textContent = `· ${formatBytesMB(data.arm32_bytes)}`;
     renderReleaseNotes(notesEl, data.body);
     releaseLoaded = true;
   } catch {
