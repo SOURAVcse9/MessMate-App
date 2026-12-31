@@ -1,0 +1,22 @@
+{
+  "name": "MessMate — Smart Mess Manager",
+  "short_name": "MessMate",
+  "description": "Free Android mess manager app for Bangladesh: meals, bazar, two ledgers, AI receipt scanner, chat, and Bangla/English PDF reports.",
+  "lang": "en",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#06110D",
+  "theme_color": "#06110D",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#06110D">
   <title>MessMate — Free Mess Manager App for Bangladesh | মিল হিসাব</title>
-  <meta name="description" content="Download MessMate, the free Android mess manager app for Bangladesh. Track meals, bazar, deposits, two ledgers, AI receipt scanning, group chat, and Bangla/English PDF reports.">
+  <meta name="description" content="Download MessMate, the free Android mess manager app for Bangladesh. Track meals, bazar, two ledgers, AI receipts, group chat, and Bangla/English PDF reports.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://souravcse9.github.io/MessMate-App/">
   <link rel="alternate" hreflang="en" href="https://souravcse9.github.io/MessMate-App/">
@@ -14,6 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" as="image" type="image/webp" href="assets/screenshots/01-dashboard.webp" fetchpriority="high">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MessMate">
@@ -23,6 +25,7 @@
   <meta property="og:description" content="Track meals, bazar, deposits, AI receipt scans, group chat, and Bangla/English PDF reports in one free Android app.">
   <meta property="og:url" content="https://souravcse9.github.io/MessMate-App/">
   <meta property="og:image" content="https://souravcse9.github.io/MessMate-App/assets/og.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MessMate — Smart Mess Manager for Bangladesh">
@@ -43,10 +46,18 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "name": "MessMate",
+        "alternateName": "মেসমেট",
+        "url": "https://souravcse9.github.io/MessMate-App/",
+        "inLanguage": ["en", "bn"]
+      },
+      {
         "@type": "MobileApplication",
         "name": "MessMate",
         "alternateName": "মেসমেট",
         "url": "https://souravcse9.github.io/MessMate-App/",
+        "image": "https://souravcse9.github.io/MessMate-App/assets/og.png",
         "operatingSystem": "Android 7.0+",
         "applicationCategory": "FinanceApplication",
         "inLanguage": ["en", "bn"],
@@ -499,7 +510,7 @@
   <dialog id="box" aria-labelledby="box-caption">
     <div class="box-stage">
       <button type="button" class="box-nav" id="box-prev" aria-label="Previous screenshot">‹</button>
-      <img alt="">
+      <img alt="" width="780" height="1688">
       <button type="button" class="box-nav" id="box-next" aria-label="Next screenshot">›</button>
     </div>
     <p id="box-caption"></p>
