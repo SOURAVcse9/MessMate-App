@@ -17,6 +17,6 @@ Enable GitHub Pages in **Settings → Pages → Build and deployment → Source:
 - **`privacy.html`** — Privacy Policy with Bangla summary (including Google Gemini receipt scanning disclosure).
 - **`css/style.css`, `js/app.js`, `js/background.js`** — Dark emerald responsive styling, mouse/touch coverflow carousel, chapter-synced video player, and battery-friendly static mobile background.
 - **`assets/screenshots/`** — 12 optimized WebP app screens.
-- **`assets/video/`** — `messmate-walkthrough.mp4`, `captions-bn.vtt`, and `poster.png`.
+- **`assets/video/`** — `messmate-walkthrough.mp4` and `poster.png`.
 - **`assets/logo.svg`, `assets/logo.png`, `assets/og.png`** — Brand icons and social share image.
 - **`robots.txt`, `sitemap.xml`, `llms.txt`** — SEO and discovery files.
