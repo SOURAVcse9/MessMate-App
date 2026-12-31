@@ -1,9 +1,9 @@
 {
-  "tag_name": "v1.3.2",
-  "name": "v1.3.2 (Build 13)",
-  "published_at": "2026-12-31T08:55:00Z",
-  "html_url": "https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.2",
-  "arm64_bytes": 35110430,
-  "arm32_bytes": 31897746,
-  "body": "Major P0 audit fix & security update.\n\n### What's Fixed\n- **Real Invite QR Code & Scanner:** Displays a real scannable QR code instead of a placeholder icon. New members can tap **Scan** on the Join Mess screen (or scan with their phone camera) to auto-fill the invite code.\n- **Working Invite Deep Links:** Shared invite links now open MessMate directly with the invite code filled in, with a web fallback join page for users who do not have the app yet.\n- **Offline Bundled Fonts:** Bundled `NotoSansBengali` inside the app and disabled runtime font downloads so Bangla and English render crisply even on first launch with no internet.\n- **Account Deletion Storage Cleanup:** Deleting an account now also removes avatars, support attachments, chat photos/voice notes, and orphaned receipts from cloud storage.\n- **Stronger PIN Lock:** Migrated PIN storage to Android Keystore-backed secure storage with salted PBKDF2-HMAC-SHA256 (automatic silent migration for existing PINs).\n- **Hygiene & Honest Naming:** Renamed rule-based analytics to **Smart Insights / স্মার্ট বিশ্লেষণ** and removed unused packages."
+  "tag_name": "v1.3.3",
+  "name": "v1.3.3 (Build 14)",
+  "published_at": "2026-12-31T09:50:00Z",
+  "html_url": "https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.3",
+  "arm64_bytes": 35176330,
+  "arm32_bytes": 31898110,
+  "body": "Former member management & dark-mode layout polish release.\n\n### What's New & Fixed\n- **Reactivate Former Members (Cloud Sync Fixed):** Reactivating a former member now persists cleanly in the database across refreshes and devices.\n- **Permanently Delete Former Members & Data:** Managers can permanently remove a former member from the `⋮` menu (with confirmation). Deletes all of their records inside that mess (meals, bazar, deposits, shared expense shares, opening balances, duties, chat messages, and membership) and recalculates balances automatically.\n- **Members Screen Redesign & Contrast Fixes:** Fixed truncated header (`Mess & Memb...` → `Members`), removed leading bullet when phone is empty, added high-contrast avatar circles & `Former` badge, crisp emerald/coral `Meal` & `Shared` balances, and menu icons.\n- **Readability Improvements:** Improved dark-mode text contrast in Shared Expenses and Reports, and increased tiny `10px` labels to `11px` across key screens."
 }
