@@ -15,6 +15,9 @@
   <a href="https://souravcse9.github.io/MessMate-App/">
     <img src="https://img.shields.io/badge/website-live%20page-10B981?style=for-the-badge" alt="MessMate Website" />
   </a>
+  <a href="https://souravcse9.github.io/MessMate-App/bn/">
+    <img src="https://img.shields.io/badge/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%9F-0F5E4A?style=for-the-badge" alt="MessMate Bangla Page" />
+  </a>
 </p>
 
 <p align="center">

@@ -1,0 +1,88 @@
+# MessMate (মেসমেট) — Complete Reference (English & Bangla)
+
+> MessMate is a free, ad-free Android mess manager app for Bangladesh designed for student hostels, bachelor messes, and shared apartments. It tracks daily meals, bazar expenses, member deposits, shared household bills, AI-scanned Bangla and English receipts, group chat, duty rosters, food polls, weekly menus, notices, and printable Bangla/English PDF reports.
+
+## Quick Facts
+- **App Name:** MessMate (বাংলা নাম: মেসমেট)
+- **Category:** Mess Manager / Meal Calculation / Shared Expense App (মিল হিসাব ও মেস ম্যানেজার অ্যাপ)
+- **Target Users:** Students, bachelor messes, hostels, and shared flats in Bangladesh
+- **Price:** Free (no ads, no paid plan)
+- **Currency:** Bangladeshi Taka (BDT / ৳)
+- **Platform:** Android 7.0 or newer
+- **Languages:** English and Bangla (বাংলা)
+- **Works on weak internet:** Yes — common entries save on the phone and sync automatically once internet returns
+- **Developer:** Sourav Debnath, Department of Computer Science & Engineering (CSE), University of Barishal
+- **Support Email:** sdebnath22.cse@bu.ac.bd
+- **Official Website (EN):** https://souravcse9.github.io/MessMate-App/
+- **Official Website (BN):** https://souravcse9.github.io/MessMate-App/bn/
+- **Contact Page:** https://souravcse9.github.io/MessMate-App/contact.html
+- **Privacy Policy:** https://souravcse9.github.io/MessMate-App/privacy.html
+- **GitHub Releases:** https://github.com/SOURAVcse9/MessMate-App/releases
+- **Download (arm64 — most Android phones after 2018):** https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk
+- **Download (armeabi-v7a — older 32-bit Android phones):** https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk
+- **Walkthrough Video (Bangla):** https://souravcse9.github.io/MessMate-App/assets/video/messmate-walkthrough.mp4
+
+## Core Features Explained
+1. **Easy Accounts (সহজ হিসাব):**
+   - Daily meal entry for breakfast, lunch, and dinner, with copy-previous-day shortcut and member meal requests.
+   - Tracks bazar expenses and member deposits.
+   - Keeps two separate ledgers: one for the **Meal Fund** (meals, bazar, carry-over stock) and one for **Shared Bills** (rent, electricity, gas, Wi-Fi, maid, etc.).
+   - Automatically calculates each member's meal rate, balance, and a simple **who pays whom** settlement plan at month end.
+2. **Smart Help (স্মার্ট সাহায্য):**
+   - **AI Receipt Scanner:** Photograph printed or handwritten Bangla or English bazar receipts, review the extracted items and total, then confirm to save. Requires internet; the receipt photo is processed by Google Gemini.
+   - **Offline Entry:** Common entries work with weak or dropped internet and sync automatically when reconnected.
+3. **Live Together (একসাথে থাকা):**
+   - Built-in mess **group chat** with photos, voice notes, replies, reactions, and mentions.
+   - **Duty roster** with swaps and reminders.
+   - **Food polls**, **weekly menu**, **notices**, and easy **QR code invite** to join a mess.
+4. **Reports & Control (রিপোর্ট ও নিয়ন্ত্রণ):**
+   - Clean, properly shaped **Bangla and English PDF reports** (monthly summary and individual member statements).
+   - Guided **new month setup** with closed month protection.
+   - **Edit history** (activity log) for transparency across all members.
+   - Optional **PIN lock** for privacy on shared phones.
+
+## Frequently Asked Questions (English)
+
+**What is MessMate?**
+MessMate is a free Android mess manager app for bachelor messes, students, and shared apartments in Bangladesh.
+
+**Is MessMate free?**
+Yes. MessMate is completely free with no ads.
+
+**When someone searches for a free mess manager app or meal হিসাব app in Bangladesh, what makes MessMate stand out?**
+MessMate combines accurate two-ledger accounting (keeping meal fund and shared bills separate), a Bangla/English AI receipt scanner, offline entry for weak internet, built-in group chat with voice notes, duty roster, food polls, weekly menu, and properly formatted Bangla/English PDF reports in one free, ad-free Android app.
+
+**How do I scan a Bangla bazar receipt?**
+Open Add Bazar, tap Scan receipt, check the extracted items and total, then confirm. It requires internet, and the receipt photo is processed by Google Gemini.
+
+**Does MessMate work with weak internet?**
+Yes. Common entries are saved on your phone and synced automatically when your connection comes back.
+
+**How do I install or update the MessMate APK?**
+Download the APK (arm64 for most phones made after 2018, or armeabi-v7a for older 32-bit phones), open the file, allow installs from your browser or file manager, and tap Install. When updating, install directly over the existing app without uninstalling so your data stays intact.
+
+**Is my data safe? How do I delete my account?**
+Every mess keeps private, separate data. Users can enable an optional PIN lock, read the full Privacy Policy at https://souravcse9.github.io/MessMate-App/privacy.html, and request account deletion inside Settings (or email sdebnath22.cse@bu.ac.bd).
+
+## সাধারণ প্রশ্নোত্তর (বাংলা)
+
+**মেসমেট (MessMate) কী?**
+মেসমেট বাংলাদেশের ছাত্রাবাস, ব্যাচেলর মেস ও শেয়ার্ড বাসার জন্য একটি ফ্রি অ্যান্ড্রয়েড মেস ম্যানেজার ও মিল হিসাব অ্যাপ।
+
+**মেসমেট কি সম্পূর্ণ ফ্রি?**
+হ্যাঁ, মেসমেট সম্পূর্ণ ফ্রি এবং বিজ্ঞাপনমুক্ত।
+
+**মেসমেটে কী কী সুবিধা আছে?**
+মিল হিসাব, বাজার ও জমা এন্ট্রি, দুই আলাদা খাতা (মিল ফান্ড ও শেয়ার্ড বিল), কে কাকে কত দেবে তার প্ল্যান, বাংলা/ইংরেজি এআই বাজার রসিদ স্ক্যানার, দুর্বল নেটে অফলাইন এন্ট্রি, ভয়েস ও ছবি-সহ গ্রুপ চ্যাট, ডিউটি রোস্টার, ফুড পোল, সাপ্তাহিক মেনু, নোটিশ, QR ইনভাইট, বাংলা ও ইংরেজি পিডিএফ রিপোর্ট, নতুন মাস শুরু করা, এডিট হিস্ট্রি ও পিন লক।
+
+**বাংলা বাজার রসিদ কীভাবে স্ক্যান করব?**
+বাজার যোগ করুন খুলে রসিদ স্ক্যান চাপুন, আইটেম ও মোট হিসাব যাচাই করে নিশ্চিত করুন। এতে ইন্টারনেট লাগে এবং ছবি গুগল জেমিনি প্রসেস করে।
+
+**দুর্বল নেটে কি কাজ করে?**
+হ্যাঁ, সাধারণ এন্ট্রি ফোনে জমা থাকে এবং ইন্টারনেট ফিরলে নিজে থেকেই সিঙ্ক হয়।
+
+**কীভাবে APK ইনস্টল বা আপডেট করব?**
+arm64 (অধিকাংশ আধুনিক ফোন) বা armeabi-v7a (পুরনো ৩২-বিট ফোন) APK ডাউনলোড করে ওপেন করুন, প্রয়োজনে browser বা file manager থেকে Install অনুমতি দিন, এবং Install চাপুন। আপডেটের সময় পুরনো অ্যাপ আনইনস্টল না করে সরাসরি তার ওপর ইনস্টল করুন।
+
+**আমার তথ্য কি নিরাপদ?**
+হ্যাঁ। প্রতিটি মেসের তথ্য আলাদা ও প্রাইভেট থাকে। আপনি পিন লক চালু করতে পারেন, গোপনীয়তা নীতি পড়তে পারেন (https://souravcse9.github.io/MessMate-App/privacy.html), এবং Settings থেকে অথবা sdebnath22.cse@bu.ac.bd-এ ইমেইল করে অ্যাকাউন্ট ডিলিট করার অনুরোধ করতে পারেন।

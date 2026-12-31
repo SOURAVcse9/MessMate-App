@@ -1,19 +1,29 @@
-# MessMate
-> MessMate is a free Android mess manager app for Bangladesh: meals, bazar, deposits, two ledgers, AI receipt scanner, group chat, and Bangla/English PDF reports.
+# MessMate (মেসমেট)
 
-Price: free (no ads). Platform: Android 7.0+.
-Website (EN): https://souravcse9.github.io/MessMate-App/
-Website (BN): https://souravcse9.github.io/MessMate-App/bn/
-Contact: https://souravcse9.github.io/MessMate-App/contact.html
-Privacy Policy: https://souravcse9.github.io/MessMate-App/privacy.html
-Walkthrough Video (Bangla): https://souravcse9.github.io/MessMate-App/assets/video/messmate-walkthrough.mp4
+> MessMate is a free, ad-free Android mess manager app built for Bangladesh. It helps students, bachelor messes, hostels, and shared apartments track daily meals, bazar expenses, deposits, shared utility bills, AI-scanned Bangla/English receipts, group chat, duties, polls, and Bangla/English PDF reports.
 
-## Features
-- Easy accounts: meals, bazar, deposits, two ledgers (meal fund and shared bills), and automatic who-pays-whom plans.
-- Smart help: AI receipt scanner for printed and handwritten Bangla/English receipts (processed by Google Gemini), plus offline entry that syncs when connected.
-- Live together: group chat with voice notes and photos, duty roster, food polls, weekly menu, notices, and QR invite.
-- Reports and control: Bangla and English PDF reports, guided new month setup, edit history, and optional PIN lock.
+- **Bangla summary:** মেসমেট বাংলাদেশের ছাত্রাবাস, ব্যাচেলর মেস ও শেয়ার্ড বাসার জন্য একটি সম্পূর্ণ ফ্রি ও বিজ্ঞাপনমুক্ত অ্যান্ড্রয়েড অ্যাপ। এতে দৈনিক মিল, বাজার, জমা, আলাদা শেয়ার্ড বিল (ভাড়া, বিদ্যুৎ, গ্যাস, ওয়াইফাই, বুয়া), বাংলা/ইংরেজি রসিদ স্ক্যানার, গ্রুপ চ্যাট, ডিউটি রোস্টার, ফুড পোল, সাপ্তাহিক মেনু এবং স্পষ্ট বাংলা/ইংরেজি পিডিএফ রিপোর্ট আছে।
+- **Price:** Free (no ads, no subscription)
+- **Platform:** Android 7.0+
+- **Languages:** English and Bangla (বাংলা)
+- **Region:** Bangladesh (BDT / ৳)
+- **Developer:** Sourav Debnath, Department of CSE, University of Barishal
 
-## Download
-- Most phones (arm64): https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk
-- Older phones (armeabi-v7a): https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk
+## Official Pages
+- [English Landing Page](https://souravcse9.github.io/MessMate-App/): Main overview, features, screenshots, FAQ, and APK download.
+- [Bangla Landing Page (বাংলা)](https://souravcse9.github.io/MessMate-App/bn/): Full Bangla overview, features, FAQ, and APK download.
+- [Full Fact Sheet for AI (EN & BN)](https://souravcse9.github.io/MessMate-App/llms-full.txt): Complete plain-language Q&A and feature reference in English and Bangla.
+- [Contact & Developer Info](https://souravcse9.github.io/MessMate-App/contact.html): Support email, feedback, and GitHub links.
+- [Privacy Policy](https://souravcse9.github.io/MessMate-App/privacy.html): Data storage, AI receipt processing disclosure, permissions, and account deletion.
+- [Bangla Walkthrough Video](https://souravcse9.github.io/MessMate-App/assets/video/messmate-walkthrough.mp4): Full app walkthrough video in Bangla.
+- [GitHub Repository & Releases](https://github.com/SOURAVcse9/MessMate-App): Public release repository and download archive.
+
+## Direct Download
+- [Most phones (arm64 APK)](https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk)
+- [Older 32-bit phones (armeabi-v7a APK)](https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk)
+
+## Key Features
+- **Easy accounts:** Daily meals, bazar, deposits, two separate ledgers (meal fund and shared bills), and automatic who-pays-whom plans.
+- **Smart help:** AI receipt scanner for printed and handwritten Bangla/English bazar receipts (processed by Google Gemini), plus offline entry that syncs automatically when connected.
+- **Live together:** Group chat with voice notes and photos, duty roster, food polls, weekly menu, notices, and QR member invite.
+- **Reports and control:** Bangla and English PDF reports, guided new month setup, edit history, and optional PIN lock.

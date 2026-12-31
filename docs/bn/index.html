@@ -46,20 +46,49 @@
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://souravcse9.github.io/MessMate-App/bn/#website",
         "name": "মেসমেট",
         "alternateName": "MessMate",
         "url": "https://souravcse9.github.io/MessMate-App/bn/",
-        "inLanguage": "bn"
+        "inLanguage": "bn",
+        "publisher": {
+          "@id": "https://souravcse9.github.io/MessMate-App/#author"
+        },
+        "sameAs": [
+          "https://github.com/SOURAVcse9/MessMate-App"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://souravcse9.github.io/MessMate-App/#author",
+        "name": "Sourav Debnath",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Barishal"
+        },
+        "url": "https://souravcse9.github.io/MessMate-App/bn/contact.html",
+        "sameAs": [
+          "https://github.com/SOURAVcse9"
+        ]
       },
       {
         "@type": "MobileApplication",
+        "@id": "https://souravcse9.github.io/MessMate-App/bn/#app",
         "name": "মেসমেট (MessMate)",
-        "alternateName": "MessMate",
+        "alternateName": ["MessMate", "মেসমেট অ্যাপ"],
+        "description": "বাংলাদেশের ছাত্রাবাস, ব্যাচেলর মেস ও শেয়ার্ড বাসার ফ্রি অ্যান্ড্রয়েড অ্যাপ। মিল, বাজার, দুই আলাদা খাতা, বাংলা/ইংরেজি এআই রসিদ স্ক্যানার, গ্রুপ চ্যাট, ডিউটি রোস্টার, ফুড পোল ও বাংলা/ইংরেজি পিডিএফ রিপোর্ট।",
         "url": "https://souravcse9.github.io/MessMate-App/bn/",
         "image": "https://souravcse9.github.io/MessMate-App/assets/og.png",
         "operatingSystem": "Android 7.0+",
         "applicationCategory": "FinanceApplication",
         "inLanguage": "bn",
+        "countriesSupported": "BD",
+        "author": {
+          "@id": "https://souravcse9.github.io/MessMate-App/#author"
+        },
+        "sameAs": [
+          "https://github.com/SOURAVcse9/MessMate-App"
+        ],
         "screenshot": [
           "https://souravcse9.github.io/MessMate-App/assets/screenshots/01-dashboard.webp",
           "https://souravcse9.github.io/MessMate-App/assets/screenshots/02-meals.webp",
@@ -83,7 +112,8 @@
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "BDT"
+          "priceCurrency": "BDT",
+          "availability": "https://schema.org/InStock"
         },
         "downloadUrl": "https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk"
       },
@@ -130,6 +160,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "হ্যাঁ, সাধারণ এন্ট্রি ফোনে জমা থাকে এবং ইন্টারনেট ফিরলে নিজে থেকেই সিঙ্ক হয়।"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "কীভাবে APK ইনস্টল বা আপডেট করব?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "APK ডাউনলোড করে ওপেন করুন, প্রয়োজনে browser বা file manager থেকে ইনস্টল অনুমতি দিন, তারপর Install চাপুন। আপডেটের সময় পুরনো অ্যাপ আনইনস্টল না করে সরাসরি তার ওপর ইনস্টল করুন।"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "আমার তথ্য কি নিরাপদ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "হ্যাঁ। প্রতিটি মেসের তথ্য আলাদা ও প্রাইভেট থাকে। আপনি পিন লক চালু করতে পারেন, Privacy Policy পড়তে পারেন এবং Settings থেকে অ্যাকাউন্ট ডিলিট করার অনুরোধ করতে পারেন।"
             }
           }
         ]

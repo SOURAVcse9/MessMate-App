@@ -47,24 +47,54 @@
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": "https://souravcse9.github.io/MessMate-App/#website",
         "name": "MessMate",
         "alternateName": "মেসমেট",
         "url": "https://souravcse9.github.io/MessMate-App/",
-        "inLanguage": ["en", "bn"]
+        "inLanguage": ["en", "bn"],
+        "publisher": {
+          "@id": "https://souravcse9.github.io/MessMate-App/#author"
+        },
+        "sameAs": [
+          "https://github.com/SOURAVcse9/MessMate-App"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://souravcse9.github.io/MessMate-App/#author",
+        "name": "Sourav Debnath",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Barishal"
+        },
+        "url": "https://souravcse9.github.io/MessMate-App/contact.html",
+        "sameAs": [
+          "https://github.com/SOURAVcse9"
+        ]
       },
       {
         "@type": "MobileApplication",
+        "@id": "https://souravcse9.github.io/MessMate-App/#app",
         "name": "MessMate",
-        "alternateName": "মেসমেট",
+        "alternateName": ["মেসমেট", "MessMate App"],
+        "description": "Free Android mess manager app for Bangladesh: track daily meals, bazar expenses, deposits, two separate ledgers, AI-scanned Bangla/English receipts, group chat, duty roster, food polls, weekly menu, and Bangla/English PDF reports.",
         "url": "https://souravcse9.github.io/MessMate-App/",
         "image": "https://souravcse9.github.io/MessMate-App/assets/og.png",
         "operatingSystem": "Android 7.0+",
         "applicationCategory": "FinanceApplication",
         "inLanguage": ["en", "bn"],
+        "countriesSupported": "BD",
+        "author": {
+          "@id": "https://souravcse9.github.io/MessMate-App/#author"
+        },
+        "sameAs": [
+          "https://github.com/SOURAVcse9/MessMate-App"
+        ],
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "BDT"
+          "priceCurrency": "BDT",
+          "availability": "https://schema.org/InStock"
         },
         "downloadUrl": "https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk",
         "screenshot": [
