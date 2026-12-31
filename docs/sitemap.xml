@@ -14,6 +14,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://souravcse9.github.io/MessMate-App/"/>
   </url>
   <url>
+    <loc>https://souravcse9.github.io/MessMate-App/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://souravcse9.github.io/MessMate-App/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://souravcse9.github.io/MessMate-App/bn/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://souravcse9.github.io/MessMate-App/contact.html"/>
+  </url>
+  <url>
+    <loc>https://souravcse9.github.io/MessMate-App/bn/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://souravcse9.github.io/MessMate-App/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="bn" href="https://souravcse9.github.io/MessMate-App/bn/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://souravcse9.github.io/MessMate-App/contact.html"/>
+  </url>
+  <url>
     <loc>https://souravcse9.github.io/MessMate-App/privacy.html</loc>
   </url>
 </urlset>

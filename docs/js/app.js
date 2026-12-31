@@ -7,19 +7,6 @@ const isMobile = innerWidth < 768 || matchMedia('(pointer: coarse)').matches;
 const isBn = document.documentElement.lang === 'bn';
 
 const bnDigits = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-const fmtNum = (val, decimals = 2) => {
-  const fixed = Number.isFinite(val) ? val.toFixed(decimals) : '0.00';
-  const parts = fixed.split('.');
-  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  const out = parts.join('.');
-  return isBn ? bnDigits(out) : out;
-};
-const fmtTk = val => {
-  const abs = Math.abs(val);
-  const str = `৳${fmtNum(abs, 2)}`;
-  if (Math.abs(val) < 0.005) return `৳${isBn ? '০.০০' : '0.00'}`;
-  return (val > 0 ? '+' : '−') + str;
-};
 
 let currentIdx = 0;
 let autoOrbit = !reducedMotion && !isMobile;
@@ -134,7 +121,6 @@ function restartOrbit() {
   if (autoOrbit) startOrbit();
 }
 
-// Dialog openers + backdrop close
 $$('[data-open]').forEach(btn => {
   btn.addEventListener('click', () => {
     const dlg = $('#' + btn.dataset.open);
@@ -148,7 +134,6 @@ $$('dialog').forEach(dlg => {
   });
 });
 
-// Copy email button
 const copyBtn = $('#copy');
 if (copyBtn) {
   let copyTimer;
@@ -180,7 +165,6 @@ if (copyBtn) {
   });
 }
 
-// Hero interactive 3D deck
 const deck = $('#hero-deck');
 const deckCards = $$('.deck-card');
 
@@ -215,7 +199,6 @@ if (deck && !reducedMotion && finePointer) {
   });
 }
 
-// Coverflow events + mouse/touch drag fix
 const coverflow = $('#coverflow');
 if (coverflow && cfCards.length) {
   cfCards.forEach((card, idx) => {
@@ -291,7 +274,6 @@ if (coverflow && cfCards.length) {
   });
 }
 
-// Video controls & chapter sync
 const videoShell = $('#video-shell');
 const appVideo = $('#app-video');
 const ratioBtns = $$('[data-ratio]');
@@ -334,68 +316,6 @@ if (videoShell && appVideo) {
   });
 }
 
-// Live Meal Rate Calculator (integer poisha precision)
-const calcOpen = $('#c-open');
-const calcBazar = $('#c-bazar');
-const calcClose = $('#c-close');
-const calcMeals = $('#c-meals');
-const calcMyMeals = $('#c-my-meals');
-const calcDeposit = $('#c-deposit');
-
-function updateCalc() {
-  if (!calcOpen || !calcBazar || !calcMeals) return;
-  const openP = Math.round((parseFloat(calcOpen.value) || 0) * 100);
-  const bazarP = Math.round((parseFloat(calcBazar.value) || 0) * 100);
-  const closeP = Math.round((parseFloat(calcClose.value) || 0) * 100);
-  const totalMeals = Math.max(0, parseFloat(calcMeals.value) || 0);
-  const myMeals = Math.max(0, parseFloat(calcMyMeals.value) || 0);
-  const depositP = Math.round((parseFloat(calcDeposit.value) || 0) * 100);
-
-  const actualP = Math.max(0, openP + bazarP - closeP);
-  const rateP = totalMeals > 0 ? Math.round(actualP / totalMeals) : 0;
-  // Use exact unrounded meal rate (matching MessMate app's zero-drift poisha engine)
-  const myCostP = totalMeals > 0 ? Math.round((actualP * myMeals) / totalMeals) : 0;
-  const balP = depositP - myCostP;
-
-  $('#out-rate').textContent = `৳${fmtNum(rateP / 100, 2)}`;
-  $('#out-actual').textContent = `৳${fmtNum(actualP / 100, 2)}`;
-  $('#out-cost').textContent = `৳${fmtNum(myCostP / 100, 2)}`;
-  $('#out-bal').textContent = fmtTk(balP / 100);
-
-  const badge = $('#out-badge');
-  if (balP > 0) {
-    badge.className = 'status-badge receive';
-    badge.textContent = isBn ? 'পাবেন' : 'Receive';
-  } else if (balP < 0) {
-    badge.className = 'status-badge due';
-    badge.textContent = isBn ? 'দিবেন' : 'Due';
-  } else {
-    badge.className = 'status-badge settled';
-    badge.textContent = isBn ? 'সমান' : 'Settled';
-  }
-
-  $('#out-formula').textContent = isBn
-    ? `(${fmtNum(openP / 100, 0)} + ${fmtNum(bazarP / 100, 0)} − ${fmtNum(closeP / 100, 0)}) ÷ ${fmtNum(totalMeals, 1)} = ৳${fmtNum(rateP / 100, 2)}`
-    : `(${fmtNum(openP / 100, 0)} + ${fmtNum(bazarP / 100, 0)} − ${fmtNum(closeP / 100, 0)}) ÷ ${fmtNum(totalMeals, 1)} = ৳${fmtNum(rateP / 100, 2)}`;
-}
-
-if (calcOpen) {
-  [calcOpen, calcBazar, calcClose, calcMeals, calcMyMeals, calcDeposit].forEach(inp => {
-    inp.addEventListener('input', updateCalc);
-  });
-  $('#calc-reset')?.addEventListener('click', () => {
-    calcOpen.value = 850;
-    calcBazar.value = 9050;
-    calcClose.value = 450;
-    calcMeals.value = 298.5;
-    calcMyMeals.value = 66.5;
-    calcDeposit.value = 3500;
-    updateCalc();
-  });
-  updateCalc();
-}
-
-// Scroll progress bar & subtle hero parallax
 let scrollTick = false;
 function onScroll() {
   if (scrollTick) return;
@@ -417,7 +337,6 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll, { passive: true });
 onScroll();
 
-// Scroll reveal
 if (!reducedMotion && 'IntersectionObserver' in window) {
   const revIo = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -432,7 +351,6 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   $$('.reveal').forEach(el => el.classList.add('in'));
 }
 
-// Active nav highlight
 const navLinks = $$('.nav-links a');
 if (navLinks.length) {
   const navIo = new IntersectionObserver(entries => {
@@ -444,9 +362,8 @@ if (navLinks.length) {
   $$('section[id]').forEach(s => navIo.observe(s));
 }
 
-// Bento spotlight hover
 if (finePointer) {
-  $$('.bento article').forEach(card => {
+  $$('.bento-card').forEach(card => {
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--x', `${e.clientX - r.left}px`);
