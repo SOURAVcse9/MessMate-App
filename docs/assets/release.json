@@ -1,9 +1,9 @@
 {
-  "tag_name": "v1.3.1",
-  "name": "v1.3.1 (Build 12)",
-  "published_at": "2026-12-31T05:38:00Z",
-  "html_url": "https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.1",
-  "arm64_bytes": 28485747,
-  "arm32_bytes": 26910653,
-  "body": "Notification deep-link routing & app audit fix release.\n\n### What's Fixed\n- **Notification Tap Deep-Link Routing:** Tapping notifications now opens the exact matching screen instead of About MessMate:\n  - Chat & `@mention` → Chat tab\n  - Meal & meal request → Meals tab\n  - Bazar / expense / bazar turn → Bazar tab\n  - Comments & objections → exact matching entry screen\n  - Notice, Deposit, Shared Expense, Poll, Duty, Month Close/Due, Support → respective screen\n  - Unknown or test notifications → Notifications screen (only `app_update` opens About MessMate)\n- **Cold-Start Tap Buffer & Stack Safety:** Notification taps received when the app is closed are buffered until launch completes, and the navigator pops cleanly before switching tabs.\n- **Notification Prefs & Sync Fixes:** Preserves all 16 mute preference categories on save, loads notification `data` payloads cleanly, updates push channel routing, and adds clearer EN/BN messages."
+  "tag_name": "v1.3.2",
+  "name": "v1.3.2 (Build 13)",
+  "published_at": "2026-12-31T08:55:00Z",
+  "html_url": "https://github.com/SOURAVcse9/MessMate-App/releases/tag/v1.3.2",
+  "arm64_bytes": 35110430,
+  "arm32_bytes": 31897746,
+  "body": "Major P0 audit fix & security update.\n\n### What's Fixed\n- **Real Invite QR Code & Scanner:** Displays a real scannable QR code instead of a placeholder icon. New members can tap **Scan** on the Join Mess screen (or scan with their phone camera) to auto-fill the invite code.\n- **Working Invite Deep Links:** Shared invite links now open MessMate directly with the invite code filled in, with a web fallback join page for users who do not have the app yet.\n- **Offline Bundled Fonts:** Bundled `NotoSansBengali` inside the app and disabled runtime font downloads so Bangla and English render crisply even on first launch with no internet.\n- **Account Deletion Storage Cleanup:** Deleting an account now also removes avatars, support attachments, chat photos/voice notes, and orphaned receipts from cloud storage.\n- **Stronger PIN Lock:** Migrated PIN storage to Android Keystore-backed secure storage with salted PBKDF2-HMAC-SHA256 (automatic silent migration for existing PINs).\n- **Hygiene & Honest Naming:** Renamed rule-based analytics to **Smart Insights / স্মার্ট বিশ্লেষণ** and removed unused packages."
 }

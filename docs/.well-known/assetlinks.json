@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.messmate.app.messmate",
+      "sha256_cert_fingerprints": [
+        "CA:54:8A:35:C2:25:8C:FB:5E:76:C9:31:AF:EA:17:6F:60:EF:AD:8C:21:0C:41:5E:02:D3:98:D4:E8:9E:EA:F8"
+      ]
+    }
+  }
+]
