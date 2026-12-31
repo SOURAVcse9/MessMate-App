@@ -432,9 +432,28 @@
 
   <dialog id="dl" aria-labelledby="dl-title">
     <h3 id="dl-title">ফোনের ধরন বেছে নিন</h3>
+    <p class="dl-meta" id="dl-meta">
+      <span class="dl-badge" id="dl-version">সর্বশেষ সংস্করণ</span>
+      <span class="dim" id="dl-date"></span>
+    </p>
     <p class="dim">অ্যান্ড্রয়েড ৭.০ বা তার নতুন সংস্করণের জন্য। ২০১৮-এর পরের বেশিরভাগ ফোন arm64।</p>
-    <a class="btn" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk">বেশিরভাগ ফোন (arm64)</a>
-    <a class="btn ghost" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk">পুরোনো ফোন (armeabi-v7a)</a>
+    <a class="btn" id="dl-arm64" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk">
+      <span>বেশিরভাগ ফোন (arm64)</span>
+      <small class="dl-size" id="dl-size-arm64"></small>
+    </a>
+    <a class="btn ghost" id="dl-arm32" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk">
+      <span>পুরোনো ফোন (armeabi-v7a)</span>
+      <small class="dl-size" id="dl-size-arm32"></small>
+    </a>
+    <div class="dl-notes-wrap">
+      <div class="dl-notes-head">
+        <strong>রিলিজ নোট</strong>
+        <a id="dl-release-link" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest" target="_blank" rel="noopener noreferrer">গিটহাবে দেখুন →</a>
+      </div>
+      <div class="dl-notes" id="dl-notes">
+        <p class="dim">সর্বশেষ সংস্করণের তথ্য লোড হচ্ছে…</p>
+      </div>
+    </div>
     <form method="dialog"><button type="submit">বন্ধ করুন</button></form>
   </dialog>
 

@@ -121,10 +121,132 @@ function restartOrbit() {
   if (autoOrbit) startOrbit();
 }
 
+let releaseLoaded = false;
+let releaseLoading = false;
+
+function formatBytesMB(bytes) {
+  const mb = (bytes / 1048576).toFixed(1);
+  return isBn ? `${bnDigits(mb)} এমবি` : `${mb} MB`;
+}
+
+function renderReleaseNotes(container, markdown) {
+  container.replaceChildren();
+  const lines = String(markdown || '').split(/\r?\n/);
+  let list = null;
+
+  const cleanText = s => s
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/^\s*[-*]\s+/, '')
+    .trim();
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      list = null;
+      continue;
+    }
+    // Skip SHA-256 checksum & signing cert sections to keep the popup clean and readable
+    if (/^#{1,4}\s*(SHA-256|Checksums)/i.test(line) || /^\*\*Signing Certificate/i.test(line)) {
+      break;
+    }
+    if (/^#{1,4}\s+/.test(line)) {
+      list = null;
+      const heading = line.replace(/^#{1,4}\s+/, '').replace(/\*\*/g, '').trim();
+      if (/^MessMate\s+v/i.test(heading)) continue;
+      const h4 = document.createElement('h4');
+      h4.textContent = heading;
+      container.appendChild(h4);
+      continue;
+    }
+    if (/^[-*]\s+/.test(raw.trimStart())) {
+      const indent = raw.match(/^\s*/)[0].length;
+      if (!list || (indent === 0 && list.dataset.nested === '1')) {
+        list = document.createElement('ul');
+        if (indent > 0) list.dataset.nested = '1';
+        container.appendChild(list);
+      }
+      const li = document.createElement('li');
+      li.textContent = cleanText(raw);
+      list.appendChild(li);
+      continue;
+    }
+    list = null;
+    const p = document.createElement('p');
+    p.textContent = cleanText(line);
+    container.appendChild(p);
+  }
+
+  if (!container.childNodes.length) {
+    const p = document.createElement('p');
+    p.className = 'dim';
+    p.textContent = isBn
+      ? 'সম্পূর্ণ রিলিজ নোট দেখতে উপরের গিটহাব লিংকে ক্লিক করুন।'
+      : 'Open the GitHub link above to read the full release notes.';
+    container.appendChild(p);
+  }
+}
+
+async function loadLatestRelease() {
+  if (releaseLoaded || releaseLoading) return;
+  const verEl = $('#dl-version');
+  const dateEl = $('#dl-date');
+  const notesEl = $('#dl-notes');
+  const linkEl = $('#dl-release-link');
+  const size64El = $('#dl-size-arm64');
+  const size32El = $('#dl-size-arm32');
+  if (!verEl || !notesEl) return;
+
+  releaseLoading = true;
+  try {
+    const res = await fetch('https://api.github.com/repos/SOURAVcse9/MessMate-App/releases/latest', {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    if (data.tag_name) {
+      verEl.textContent = data.name ? data.name.replace(/^MessMate\s+/i, '') : data.tag_name;
+    }
+    if (data.published_at && dateEl) {
+      const dt = new Date(data.published_at);
+      dateEl.textContent = dt.toLocaleDateString(isBn ? 'bn-BD' : 'en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+    }
+    if (data.html_url && linkEl) {
+      linkEl.href = data.html_url;
+    }
+    if (Array.isArray(data.assets)) {
+      const a64 = data.assets.find(a => /arm64/i.test(a.name));
+      const a32 = data.assets.find(a => /armeabi-v7a|v7a/i.test(a.name));
+      if (a64 && size64El && a64.size) size64El.textContent = `· ${formatBytesMB(a64.size)}`;
+      if (a32 && size32El && a32.size) size32El.textContent = `· ${formatBytesMB(a32.size)}`;
+    }
+    renderReleaseNotes(notesEl, data.body);
+    releaseLoaded = true;
+  } catch {
+    notesEl.replaceChildren();
+    const p = document.createElement('p');
+    p.className = 'dim';
+    p.textContent = isBn
+      ? 'রিলিজ নোট এখন লোড করা যায়নি। ডাউনলোড বাটন থেকে সর্বশেষ APK নামাতে পারবেন।'
+      : 'Could not load release notes right now. Both download buttons still point to the latest APK.';
+    notesEl.appendChild(p);
+  } finally {
+    releaseLoading = false;
+  }
+}
+
 $$('[data-open]').forEach(btn => {
   btn.addEventListener('click', () => {
     const dlg = $('#' + btn.dataset.open);
-    if (dlg) dlg.showModal();
+    if (dlg) {
+      dlg.showModal();
+      if (btn.dataset.open === 'dl') loadLatestRelease();
+    }
   });
 });
 

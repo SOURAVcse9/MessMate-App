@@ -471,9 +471,28 @@
 
   <dialog id="dl" aria-labelledby="dl-title">
     <h3 id="dl-title">Choose your phone type</h3>
+    <p class="dl-meta" id="dl-meta">
+      <span class="dl-badge" id="dl-version">Latest release</span>
+      <span class="dim" id="dl-date"></span>
+    </p>
     <p class="dim">For Android 7.0 or newer. Most phones made after 2018 use arm64.</p>
-    <a class="btn" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk">Most phones (arm64)</a>
-    <a class="btn ghost" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk">Older phones (armeabi-v7a)</a>
+    <a class="btn" id="dl-arm64" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-arm64.apk">
+      <span>Most phones (arm64)</span>
+      <small class="dl-size" id="dl-size-arm64"></small>
+    </a>
+    <a class="btn ghost" id="dl-arm32" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest/download/MessMate-armeabi-v7a.apk">
+      <span>Older phones (armeabi-v7a)</span>
+      <small class="dl-size" id="dl-size-arm32"></small>
+    </a>
+    <div class="dl-notes-wrap">
+      <div class="dl-notes-head">
+        <strong>Release notes</strong>
+        <a id="dl-release-link" href="https://github.com/SOURAVcse9/MessMate-App/releases/latest" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+      </div>
+      <div class="dl-notes" id="dl-notes">
+        <p class="dim">Loading latest release details…</p>
+      </div>
+    </div>
     <form method="dialog"><button type="submit">Close</button></form>
   </dialog>
 
